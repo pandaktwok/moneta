@@ -1,0 +1,34 @@
+name: deploy-producao
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy na VPS via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: root
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd /opt/pandaproject
+            # Backup do banco e dos arquivos antes de qualquer mudanca
+            docker exec pandaproject-app-1 bench --site all backup --with-files
+            # Guarda a imagem atual para rollback
+            docker tag pandaproject:1.1 pandaproject:anterior
+            # Atualiza o codigo (so avanca se for fast-forward)
+            git fetch origin main
+            git merge --ff-only origin/main
+            # Recria o app; banco e volumes nao sao removidos
+            docker compose build app
+            docker compose up -d
