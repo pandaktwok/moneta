@@ -7,9 +7,11 @@ import { initSocket } from './socket'
 import router from './router'
 import translationPlugin from './translation'
 import App from './App.vue'
+import ptBr from 'dayjs/esm/locale/pt-br'
 
 import {
   FrappeUI,
+  dayjs,
   Button,
   Input,
   TextInput,
@@ -39,6 +41,9 @@ let globalComponents = {
   Badge,
   FeatherIcon,
 }
+
+// datas por extenso e "há 2 dias" em português
+dayjs.locale(ptBr)
 
 // create a pinia instance
 let pinia = createPinia()

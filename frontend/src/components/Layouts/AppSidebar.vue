@@ -8,7 +8,10 @@
        column falls through to the white page canvas. The token cannot be
        overridden on the Sidebar element itself — `bg-surface-sidebar` is emitted
        after `bg-surface-gray-1` in the utilities layer and would win. -->
-  <div class="relative flex h-full bg-surface-gray-1">
+  <div
+    class="panda-barra relative flex h-full bg-surface-gray-1"
+    data-theme="dark"
+  >
     <Sidebar
       v-model:collapsed="isSidebarCollapsed"
       :disable-collapse="mobile"
@@ -102,7 +105,19 @@
           </template>
         </div>
 
-        <div v-if="!mobile" class="mt-auto flex flex-col gap-1 pt-2">
+        <div v-if="hasJanus" class="mt-auto pt-2">
+          <SidebarItem :label="rotuloVoltar()" @click="backToJanus">
+            <template #prefix>
+              <LucideArrowLeft class="size-4 text-ink-gray-7" />
+            </template>
+          </SidebarItem>
+        </div>
+
+        <div
+          v-if="!mobile"
+          class="flex flex-col gap-1"
+          :class="hasJanus ? 'pt-1' : 'mt-auto pt-2'"
+        >
           <div class="mb-1 flex flex-col gap-2">
             <SignupBanner
               v-if="isDemoSite"
@@ -120,16 +135,7 @@
             />
           </div>
           <SidebarItem
-            :label="isDark ? __('Light mode') : __('Dark mode')"
-            @click="toggleDarkMode"
-          >
-            <template #prefix>
-              <LucideSun v-if="isDark" class="size-4 text-ink-gray-7" />
-              <LucideMoon v-else class="size-4 text-ink-gray-7" />
-            </template>
-          </SidebarItem>
-          <SidebarItem
-            v-if="isManager()"
+            v-if="isAdmin()"
             :label="__('Connections')"
             @click="openConnections"
           >
@@ -196,8 +202,8 @@
 <script setup>
 import BrushCleaningIcon from '~icons/lucide/brush-cleaning'
 import LucidePlug from '~icons/lucide/plug'
-import LucideSun from '~icons/lucide/sun'
-import LucideMoon from '~icons/lucide/moon'
+import LucideArrowLeft from '~icons/lucide/arrow-left'
+import { janusUrl, backToJanus, rotuloVoltar } from '@/composables/janus'
 import CRMLogo from '@/components/Icons/CRMLogo.vue'
 import InviteIcon from '@/components/Icons/InviteIcon.vue'
 import ConvertIcon from '@/components/Icons/ConvertIcon.vue'
@@ -237,7 +243,7 @@ import {
 } from '@/composables/settings'
 import { showChangePasswordModal } from '@/composables/modals'
 import { useBroadcast } from '@/composables/useBroadcast.js'
-import { call, Sidebar, SidebarItem, SidebarLabel, Tooltip, useTheme } from 'frappe-ui'
+import { call, Sidebar, SidebarItem, SidebarLabel, Tooltip } from 'frappe-ui'
 import {
   SignupBanner,
   TrialBanner,
@@ -260,18 +266,13 @@ const props = defineProps({
 })
 
 const route = useRoute()
+const hasJanus = !!janusUrl()
 
 const { getPinnedViews, getPublicViews } = viewsStore()
 const { toggle: toggleNotificationPanel } = notificationsStore()
 const { capture } = useTelemetry()
 const { clearDemoData, isDemoDataCreated } = useDemoData()
 const { send } = useBroadcast()
-
-const { currentTheme, setTheme } = useTheme()
-const isDark = computed(() => currentTheme.value === 'dark')
-function toggleDarkMode() {
-  setTheme(isDark.value ? 'light' : 'dark')
-}
 
 const isSidebarCollapsed = useStorage('isSidebarCollapsed', false)
 
@@ -404,7 +405,7 @@ function toggleHelpModal() {
 
 // onboarding
 const { user } = sessionStore()
-const { users, isManager } = usersStore()
+const { users, isManager, isAdmin } = usersStore()
 function openConnections() {
   showSettings.value = true
   activeSettingsPage.value = __('Connections')

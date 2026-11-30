@@ -30,3 +30,447 @@
 .menu-content {
   z-index: 101;
 }
+
+/* =====================================================================
+   Tema Moneta (manual da marca, versao 1.0): Noite, Marfim e Ouro Moeda,
+   cantos de 12 px, EB Garamond nos titulos e Inter no texto. Pensado
+   tambem para quem tem dificuldade de leitura: contraste alto, areas de
+   clique maiores e tudo um pouco ampliado.
+   Os nomes "panda-*" das classes sao internos e foram mantidos.
+   ===================================================================== */
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./assets/moneta/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./assets/moneta/EBGaramond-SemiBold.ttf') format('truetype');
+  font-weight: 500 700;
+  font-display: swap;
+}
+:root {
+  --panda-zoom: 1.1;
+  --moneta-noite: #040509;
+  --moneta-noite-800: #111218;
+  --moneta-noite-600: #26272f;
+  --moneta-pena: #f4ebdb;
+  --moneta-ouro: #d2a756;
+  --moneta-ouro-escuro: #86641f;
+  --moneta-entrada: #2f7048;
+  --moneta-saida: #a33636;
+  --moneta-raio: 12px;
+  --moneta-titulo: 'EB Garamond', Georgia, serif;
+
+  --panda-primary: var(--moneta-ouro);
+  --panda-primary-hover: #c1953f;
+  --panda-on-primary: var(--moneta-noite);
+  /* dourado que se le sobre fundo claro (5,4:1) */
+  --panda-accent: var(--moneta-ouro-escuro);
+  --panda-primary-soft: var(--moneta-pena);
+  --panda-bg: #faf7f0;
+}
+[data-theme='dark'] {
+  --panda-accent: var(--moneta-ouro);
+  --panda-primary-soft: var(--moneta-noite-600);
+  --panda-bg: var(--surface-gray-1);
+}
+
+/* Amplia o programa inteiro. As alturas "de tela" são corrigidas no
+   tailwind.config.js (100vh / --panda-zoom) para nada vazar da janela. */
+html {
+  zoom: var(--panda-zoom);
+}
+
+/* Tons do modo claro: neutros quentes, a partir do Marfim. */
+:root:not([data-theme='dark']) {
+  --surface-gray-1: #faf7f0;
+  --surface-sidebar: #faf7f0;
+  --surface-gray-2: #f5f0e5;
+  --surface-gray-3: #ece5d6;
+  --surface-gray-4: #e2ddd2;
+  --surface-gray-5: #cfc8ba;
+  --surface-gray-6: #9b968c;
+  --surface-gray-7: #66635c;
+  --surface-gray-8: #26272f;
+  --surface-gray-9: #111218;
+  --surface-gray-10: #040509;
+  --outline-gray-1: #ebe5d8;
+  --outline-gray-2: #e2ddd2;
+  --outline-gray-3: #cfc8ba;
+  --outline-gray-4: #9b968c;
+  --ink-gray-1: #ece5d6;
+  --ink-gray-2: #e2ddd2;
+  --ink-gray-3: #cfc8ba;
+  --ink-gray-4: #77736a;
+  --ink-gray-5: #66635c;
+  --ink-gray-6: #4f4d47;
+  --ink-gray-7: #36352f;
+  --ink-gray-8: #17181e;
+  --ink-gray-9: #040509;
+}
+
+/* Modo escuro: Noite no fundo e Marfim no texto. */
+[data-theme='dark'] {
+  --surface-base: #0b0c11;
+  --surface-gray-1: #111218;
+  --surface-gray-2: #1b1c23;
+  --surface-gray-3: #26272f;
+  --surface-gray-4: #32333c;
+  --surface-gray-5: #45454e;
+  --surface-gray-6: #66635c;
+  --surface-gray-7: #9b968c;
+  --surface-gray-8: #c9c2b3;
+  --surface-gray-9: #e2ddd2;
+  --surface-gray-10: #f4ebdb;
+  --surface-elevation-1: #111218;
+  --surface-elevation-2: #16171d;
+  --surface-elevation-3: #26272f;
+  --ink-base: #040509;
+  --ink-gray-1: #1b1c23;
+  --ink-gray-2: #26272f;
+  --ink-gray-3: #45454e;
+  --ink-gray-4: #8f8a80;
+  --ink-gray-5: #9b968c;
+  --ink-gray-6: #b5afa2;
+  --ink-gray-7: #ccc5b6;
+  --ink-gray-8: #e6ddcd;
+  --ink-gray-9: #f4ebdb;
+  --outline-base: #040509;
+  --outline-gray-1: #1f2028;
+  --outline-gray-2: #2e2f38;
+  --outline-gray-3: #3b3c46;
+  --outline-gray-4: #55555e;
+  --outline-gray-5: #77736a;
+  --outline-elevation-1: #26272f;
+  --outline-elevation-2: #32333c;
+}
+
+/* Botão principal (variant="solid") em Ouro Moeda, com texto Noite. */
+.bg-surface-gray-10.hover\:bg-surface-gray-9 {
+  background-color: var(--panda-primary);
+  color: var(--panda-on-primary);
+}
+.bg-surface-gray-10.hover\:bg-surface-gray-9:hover {
+  background-color: var(--panda-primary-hover);
+}
+
+/* Títulos em EB Garamond */
+h1,
+h2,
+h3.text-xl-semibold,
+h3.text-2xl-semibold,
+.moneta-titulo {
+  font-family: var(--moneta-titulo);
+  letter-spacing: 0.01em;
+}
+/* titulo da pagina, no cabecalho */
+#app-header .text-lg-medium {
+  font-family: var(--moneta-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Logos: a versão certa para cada fundo */
+.moneta-no-escuro,
+[data-theme='dark'] .moneta-no-claro {
+  display: none;
+}
+[data-theme='dark'] .moneta-no-escuro {
+  display: block;
+}
+
+/* Marca d'água das áreas vazias */
+.moneta-marca {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.09;
+}
+.moneta-marca > img {
+  height: 100%;
+  width: auto;
+  margin-inline: auto;
+}
+
+/* Barra lateral: fundo Noite, item ativo em dourado. */
+.panda-barra {
+  --surface-gray-1: #040509;
+  --surface-gray-2: #17181f;
+  color: var(--ink-gray-8);
+}
+.panda-barra.panda-barra [class~='group/sidebar-item'].bg-surface-elevation-3 {
+  background-color: var(--moneta-noite-600);
+  color: var(--moneta-ouro);
+  box-shadow: none;
+  font-weight: 600;
+}
+.panda-barra [class~='group/sidebar-item'].bg-surface-elevation-3 * {
+  color: var(--moneta-ouro);
+}
+
+/* Botões e campos do frappe-ui: mais altos e arredondados. */
+button.h-7:not(.w-7),
+a.h-7:not(.w-7) {
+  height: 2.125rem;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  border-radius: var(--moneta-raio);
+}
+button.h-7.w-7 {
+  height: 2.125rem;
+  width: 2.125rem;
+  border-radius: var(--moneta-raio);
+}
+button.h-8:not(.w-8) {
+  height: 2.375rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: var(--moneta-raio);
+}
+input.h-7,
+select.h-7,
+[role='combobox'].h-7 {
+  height: 2.125rem;
+}
+
+/* Menu lateral: itens maiores; o item ativo fica destacado. */
+.group\/sidebar-item {
+  height: 2.5rem;
+  border-radius: var(--moneta-raio);
+}
+.group\/sidebar-item .text-sm {
+  font-size: 15px;
+}
+:root:not([data-theme='dark']) .group\/sidebar-item.bg-surface-elevation-3 {
+  background-color: var(--panda-primary-soft);
+  color: var(--moneta-noite);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+@layer components {
+  /* Fundo das telas novas e "cartões" brancos arredondados */
+  .panda-canvas {
+    background: var(--panda-bg);
+  }
+  .panda-card {
+    @apply rounded-2xl border border-outline-gray-1 bg-surface-base;
+  }
+
+  /* Botões */
+  .panda-btn-primary {
+    @apply flex h-11 items-center gap-2 rounded-xl px-5 text-base-semibold transition disabled:opacity-50;
+    background: var(--panda-primary);
+    color: var(--panda-on-primary);
+  }
+  .panda-btn-primary:hover:not(:disabled) {
+    background: var(--panda-primary-hover);
+  }
+  .panda-compose {
+    @apply flex h-14 items-center gap-3 self-start rounded-2xl px-6 text-lg-semibold shadow-sm transition hover:shadow-md disabled:opacity-50;
+    background: var(--panda-primary-soft);
+    color: var(--ink-gray-9);
+  }
+  .panda-icon-btn {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl text-ink-gray-7 transition hover:bg-surface-gray-3 hover:text-ink-gray-9;
+  }
+  .panda-round {
+    @apply grid h-11 w-11 place-items-center rounded-xl bg-surface-base text-ink-gray-8 transition hover:bg-surface-gray-3;
+  }
+  .panda-pill {
+    @apply h-11 rounded-xl bg-surface-base px-5 text-base-medium text-ink-gray-8 transition hover:bg-surface-gray-3;
+  }
+  .panda-tool {
+    @apply flex h-10 items-center gap-2 rounded-xl px-3.5 text-base-medium text-ink-gray-8 transition hover:bg-surface-gray-3;
+  }
+  .panda-tool-primary {
+    background: var(--panda-primary-soft);
+  }
+  .panda-chip {
+    @apply flex items-center gap-1.5 rounded-full bg-surface-gray-2 px-3 py-1.5 text-sm text-ink-gray-8;
+  }
+
+  /* Seletor de visão (Dia / Semana / Mês) */
+  .panda-segment {
+    @apply flex h-11 items-center rounded-xl bg-surface-base p-1;
+  }
+  .panda-segment > button {
+    @apply h-9 rounded-lg px-4 text-base-medium text-ink-gray-7 transition;
+  }
+  .panda-segment > button.panda-segment-active {
+    background: var(--panda-primary);
+    color: var(--panda-on-primary);
+  }
+
+  /* Pastas e caixas (coluna da esquerda do e-mail) */
+  .panda-nav-item {
+    @apply flex min-h-11 w-full shrink-0 items-center gap-3 rounded-xl px-3 py-1.5 text-base text-ink-gray-8 transition hover:bg-surface-gray-3;
+  }
+  .panda-nav-item-active {
+    @apply font-semibold text-ink-gray-9;
+    background: var(--panda-primary-soft);
+  }
+  .panda-nav-item-active:hover {
+    background: var(--panda-primary-soft);
+  }
+  .panda-count {
+    @apply rounded-full bg-surface-base px-2 py-0.5 text-sm-semibold;
+    color: var(--panda-accent);
+  }
+
+  /* Busca */
+  .panda-search {
+    @apply flex h-11 items-center gap-2 rounded-xl bg-surface-gray-2 px-4;
+  }
+  .panda-search > input {
+    @apply min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-ink-gray-9 placeholder:text-ink-gray-5 focus:outline-none focus:ring-0;
+  }
+  .panda-check {
+    @apply h-5 w-5 cursor-pointer rounded border-outline-gray-3;
+    color: var(--panda-accent);
+  }
+
+  /* Linha da lista de e-mails */
+  .panda-mail-row {
+    @apply flex cursor-pointer gap-3 border-b border-l-4 border-outline-gray-1 border-l-transparent px-3 py-3 transition hover:bg-surface-gray-1;
+  }
+  .panda-mail-row-unread {
+    @apply bg-surface-base;
+  }
+  .panda-mail-row-active,
+  .panda-mail-row-active:hover {
+    background: var(--panda-primary-soft);
+    border-left-color: var(--panda-primary);
+  }
+
+  /* Janela flutuante de escrever */
+  .panda-composer {
+    @apply fixed inset-0 z-50 flex flex-col overflow-hidden bg-surface-base shadow-2xl sm:inset-auto sm:bottom-0 sm:right-6 sm:h-[36rem] sm:max-h-[85%] sm:w-[38rem] sm:rounded-t-2xl sm:border sm:border-outline-gray-2;
+  }
+  .panda-composer.panda-composer-min {
+    @apply inset-auto bottom-0 right-0 h-auto w-full sm:right-6 sm:w-80;
+  }
+  .panda-compose-field {
+    @apply flex min-h-11 items-center gap-3 border-b border-outline-gray-1 px-4;
+  }
+  .panda-compose-field > span {
+    @apply w-16 shrink-0 text-base text-ink-gray-6;
+  }
+  .panda-compose-field > input,
+  .panda-compose-field > select {
+    @apply min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-base text-ink-gray-9 focus:outline-none focus:ring-0;
+  }
+
+  /* Calendário */
+  .panda-event-chip {
+    @apply mb-0.5 truncate rounded px-1.5 py-0.5 text-xs-medium;
+  }
+  .panda-event-block {
+    @apply absolute z-[1] cursor-pointer overflow-hidden rounded-lg border-l-4 border-black/25 px-2 py-1 text-sm text-white shadow-sm transition hover:z-[2] hover:shadow-md;
+  }
+}
+
+/* Corpo dos e-mails (leitura e escrita): o preflight do Tailwind tira listas e citações. */
+.email-body ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.email-body ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.email-body blockquote {
+  border-left: 3px solid var(--outline-gray-2);
+  padding-left: 0.75rem;
+  color: var(--ink-gray-6);
+}
+.email-body a {
+  color: var(--panda-accent);
+  text-decoration: underline;
+}
+.email-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+@layer components {
+  /* Chat (modelo do Chatwoot): linha da conversa, balões e seções do painel do contato */
+  .panda-conv-row {
+    @apply flex cursor-pointer items-center gap-3 border-b border-l-4 border-outline-gray-1 border-l-transparent px-3 py-3 transition hover:bg-surface-gray-1;
+  }
+  .panda-conv-row-active,
+  .panda-conv-row-active:hover {
+    background: var(--panda-primary-soft);
+    border-left-color: var(--panda-primary);
+  }
+  .panda-bubble {
+    @apply max-w-[78%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-base shadow-sm;
+  }
+  .panda-bubble-out {
+    @apply rounded-br-md;
+    background: var(--moneta-noite-800);
+    color: var(--moneta-pena);
+  }
+  [data-theme='dark'] .panda-bubble-out {
+    background: var(--moneta-noite-600);
+  }
+  .panda-bubble-in {
+    @apply rounded-bl-md bg-surface-base text-ink-gray-9;
+  }
+  .panda-acc {
+    @apply border-b border-outline-gray-1;
+  }
+  .panda-acc-head {
+    @apply flex w-full items-center gap-2 px-4 py-3 text-base-semibold text-ink-gray-9;
+  }
+  button.panda-acc-head:hover {
+    @apply bg-surface-gray-1;
+  }
+  .panda-acc-body {
+    @apply flex flex-col gap-3 px-4 pb-4;
+  }
+  .panda-input {
+    @apply h-11 w-full rounded-xl border border-outline-gray-2 bg-surface-base px-3 text-base text-ink-gray-9 focus:outline-none focus:ring-0;
+  }
+  .panda-input:focus {
+    border-color: var(--panda-accent);
+  }
+}
+
+@layer components {
+  /* Rótulos do formulário de cadastro */
+  .panda-label {
+    @apply mb-1 flex items-center gap-1.5 text-sm text-ink-gray-7;
+  }
+  .panda-missing {
+    @apply rounded-full bg-surface-amber-2 px-2 text-xs not-italic text-ink-amber-9;
+  }
+  .panda-optional {
+    @apply rounded-full bg-surface-gray-2 px-2 text-xs not-italic text-ink-gray-6;
+  }
+}
+
+/* Barra lateral sem barra de rolagem: em telas baixas as linhas ficam mais justas.
+   O nome interno das linhas e o da frappe-ui (group/sidebar-item). */
+.panda-barra [class~='group/sidebar-item'] {
+  flex-shrink: 0;
+}
+@media (max-height: 820px) {
+  .panda-barra [class~='group/sidebar-item'] {
+    height: 2.125rem !important;
+  }
+}
+@media (max-height: 690px) {
+  .panda-barra [class~='group/sidebar-item'] {
+    height: 1.875rem !important;
+  }
+  .panda-barra nav,
+  .panda-barra .overflow-y-auto {
+    gap: 2px;
+  }
+  .panda-barra .overflow-y-auto > .border-t {
+    margin-block: 0.25rem;
+  }
+}

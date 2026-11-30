@@ -104,7 +104,8 @@ def _outros_admins(excluir: str) -> int:
 
 
 def proteger_ultimo_admin(doc, method=None):
-	if doc.is_new() or doc.name in ("Administrator", "Guest"):
+	# Quem entra pelo Janus recebe os papeis que o Janus manda; la sempre existe um administrador.
+	if doc.is_new() or doc.name in ("Administrator", "Guest") or frappe.flags.papeis_do_janus:
 		return
 	era_admin = frappe.db.exists("Has Role", {"parent": doc.name, "role": "System Manager", "parenttype": "User"})
 	if not era_admin:

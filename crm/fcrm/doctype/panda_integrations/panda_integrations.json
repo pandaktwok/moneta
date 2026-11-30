@@ -56,7 +56,7 @@
    "fieldname": "drive_root_folder",
    "fieldtype": "Data",
    "label": "Drive Root Folder",
-   "default": "Panda Project"
+   "default": "Moneta"
   },
   {
    "fieldname": "calendar_enabled",

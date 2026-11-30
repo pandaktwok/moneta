@@ -280,16 +280,16 @@ function printReport() {
     : ''
   const w = window.open('', '_blank')
   if (!w) return
-  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório — Panda Project</title>
+  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório — Moneta</title>
 <style>
 body{font-family:Inter,Arial,sans-serif;color:#111;margin:24px}
-h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 2px}.s{color:#666;font-size:12px}
+h1{font-family:Georgia,serif;font-size:24px;margin:0}h2{font-size:15px;margin:22px 0 2px}.s{color:#666;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 .card{border:1px solid #ccc;border-radius:8px;padding:10px}.t{font-size:11px;color:#555}.v{font-size:18px;font-weight:600;margin-top:4px}
 table{border-collapse:collapse;width:100%;margin-top:6px;font-size:12px}th,td{border:1px solid #ddd;padding:4px 6px;text-align:right}
 th:first-child,td:first-child{text-align:left}th{background:#f3f3f3}ul{padding-left:18px;font-size:12px}li{margin:3px 0}
 </style></head><body>
-<h1>Panda Project — ${__('Report')}</h1><div class="s">${new Date().toLocaleDateString('pt-BR')}</div>
+<img src="/assets/crm/images/moneta/logo-claro.svg" alt="Moneta" height="110" /><h1>${__('Report')}</h1><div class="s">${new Date().toLocaleDateString('pt-BR')}</div>
 <div class="grid">${cards}</div>${tables}${feedHtml}
 <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`)
   w.document.close()

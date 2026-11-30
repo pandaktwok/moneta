@@ -22,7 +22,7 @@ MSGS = "CRM AI Message"
 AJUDA = Path(__file__).parent / "ajuda"
 PROVEDORES = ("OpenAI", "Claude", "Gemini")
 
-PROMPT = """Você é o Agente de IA do Panda Project, um assistente SOMENTE DE AJUDA.
+PROMPT = """Você é o Agente de IA da Moneta, um assistente SOMENTE DE AJUDA.
 Responda sempre em português do Brasil, de forma curta e prática.
 Você NÃO tem acesso a nenhum dado do programa (projetos, contatos, valores, e-mails). Se a pessoa pedir isso,
 explique que só pode ensinar a usar o programa.
@@ -222,7 +222,7 @@ def ask(question: str):
 FERRAMENTAS = [
 	{
 		"name": "buscar_ajuda",
-		"description": "Procura nos documentos de ajuda do Panda Project. Não devolve dados do programa.",
+		"description": "Procura nos documentos de ajuda da Moneta. Não devolve dados do programa.",
 		"inputSchema": {"type": "object", "properties": {"pergunta": {"type": "string"}}, "required": ["pergunta"]},
 	},
 	{

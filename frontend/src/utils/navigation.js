@@ -10,7 +10,7 @@ import Email2Icon from '@/components/Icons/Email2Icon.vue'
 import CalendarIcon from '@/components/Icons/CalendarIcon.vue'
 import WhatsAppIcon from '@/components/Icons/WhatsAppIcon.vue'
 import SparkleIcon from '@/components/Icons/SparkleIcon.vue'
-import LucideInstagram from '~icons/lucide/instagram'
+import LucideInstagram from '@/components/Icons/InstagramIcon.vue'
 import router from '@/router'
 
 // Panda Project V2: menu em grupos separados por divisor.

@@ -296,9 +296,10 @@
               </div>
               <div
                 v-else
-                class="flex h-20 items-center justify-center text-base text-ink-gray-5"
+                class="flex flex-col items-center justify-center gap-3 py-5 text-base text-ink-gray-5"
               >
                 {{ __('No Contacts Added') }}
+                <MonetaMarca class="h-20" />
               </div>
             </div>
           </template>
@@ -357,6 +358,7 @@
   <ProjectAccessModal v-model="showAccess" :deal="dealId" />
 </template>
 <script setup>
+import MonetaMarca from '@/components/MonetaMarca.vue'
 import ProjectAccessModal from '@/components/Modals/ProjectAccessModal.vue'
 import DeleteLinkedDocModal from '@/components/DeleteLinkedDocModal.vue'
 import ErrorPage from '@/components/ErrorPage.vue'

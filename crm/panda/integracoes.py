@@ -27,13 +27,13 @@ def _google():
 	return frappe.get_single("Google Settings")
 
 
-@frappe.whitelist()
 def _url():
 	from crm.panda.chat import get_url
 
 	return get_url()
 
 
+@frappe.whitelist()
 def get_config():
 	_admin()
 	cfg = frappe.get_single(DOC)
@@ -54,7 +54,7 @@ def get_config():
 			],
 		},
 		"calendar": {"enabled": bool(cfg.calendar_enabled)},
-		"drive": {"enabled": bool(cfg.drive_enabled), "root_folder": cfg.drive_root_folder or "Panda Project"},
+		"drive": {"enabled": bool(cfg.drive_enabled), "root_folder": cfg.drive_root_folder or "Moneta"},
 		"email": {"accounts": frappe.db.count("Email Account", {"enable_incoming": 1})},
 		"messaging": {
 			"wa": {
@@ -125,12 +125,12 @@ def save_google(client_id: str = "", client_secret: str = "", enabled=1):
 
 
 @frappe.whitelist(methods=["POST"])
-def save_services(calendar_enabled=0, drive_enabled=0, drive_root_folder: str = "Panda Project"):
+def save_services(calendar_enabled=0, drive_enabled=0, drive_root_folder: str = "Moneta"):
 	_admin()
 	cfg = frappe.get_single(DOC)
 	cfg.calendar_enabled = 1 if int(calendar_enabled) else 0
 	cfg.drive_enabled = 1 if int(drive_enabled) else 0
-	cfg.drive_root_folder = (drive_root_folder or "Panda Project").strip()
+	cfg.drive_root_folder = (drive_root_folder or "Moneta").strip()
 	cfg.save(ignore_permissions=True)
 	return True
 

@@ -15,6 +15,7 @@ import NotPermitted from '@/pages/NotPermitted.vue'
 import DoctypeModals from '@/components/Modals/DoctypeModals.vue'
 import { Dialogs } from '@/utils/dialogs'
 import { sessionStore } from '@/stores/session'
+import { naJanela } from '@/composables/janela'
 import { FrappeUIProvider, setConfig, useTheme } from 'frappe-ui'
 import { computed, defineAsyncComponent, provide } from 'vue'
 
@@ -32,8 +33,13 @@ const MobileLayout = defineAsyncComponent(
 const DesktopLayout = defineAsyncComponent(
   () => import('./components/Layouts/DesktopLayout.vue'),
 )
+const JanelaLayout = defineAsyncComponent(
+  () => import('./components/Layouts/JanelaLayout.vue'),
+)
 const Layout = computed(() => {
-  if (window.innerWidth < 640) {
+  if (naJanela()) {
+    return JanelaLayout
+  } else if (window.innerWidth < 640) {
     return MobileLayout
   } else {
     return DesktopLayout

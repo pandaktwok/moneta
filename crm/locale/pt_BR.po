@@ -24,7 +24,7 @@ msgstr "(Novo)"
 
 #: frontend/src/components/Filter.vue:591
 msgid "%John%"
-msgstr ""
+msgstr "%João%"
 
 #: frontend/src/components/Calendar/CalendarEventPanel.vue:66
 msgid "(No Title)"
@@ -32,7 +32,7 @@ msgstr "(Sem título)"
 
 #: frontend/src/components/Filter.vue:581
 msgid "01/01/2022 to 01/31/2022"
-msgstr ""
+msgstr "01/01/2022 a 31/01/2022"
 
 #: frontend/src/components/Telephony/TaskPanel.vue:71
 msgid "01/04/2024 11:30 PM"
@@ -1090,7 +1090,7 @@ msgstr ""
 #: crm/fcrm/doctype/crm_dashboard/crm_dashboard.json
 #: frontend/src/pages/Dashboard.vue:307
 msgid "CRM Dashboard"
-msgstr ""
+msgstr "Painel de informação"
 
 #. Name of a DocType
 #: crm/fcrm/doctype/crm_deal/crm_deal.json
@@ -1913,7 +1913,7 @@ msgstr "Criar lead"
 
 #: frontend/src/components/Settings/emailConfig.js:58
 msgid "Create Lead from Incoming Emails"
-msgstr ""
+msgstr "Criar lead a partir de e-mails recebidos"
 
 #: frontend/src/components/Controls/Link.vue:50
 #: frontend/src/components/Modals/EmailTemplateSelectorModal.vue:58
@@ -1953,7 +1953,7 @@ msgstr ""
 #: crm/fcrm/doctype/crm_product/crm_product_list.js:10
 #: frontend/src/composables/document.js:29
 msgid "Create products as Items in ERPNext"
-msgstr ""
+msgstr "Criar produtos como itens no ERPNext"
 
 #: frontend/src/components/Settings/ERPNextSettings.vue:435
 msgid "Create quotation button on deal page and auto customer creation on deal status change will be disabled. Are you sure?"
@@ -2024,7 +2024,7 @@ msgstr "Status personalizados"
 
 #: frontend/src/pages/Deal.vue:499
 msgid "Customer Created Successfully"
-msgstr ""
+msgstr "Cliente criado"
 
 #: frontend/src/components/Layouts/AppSidebar.vue:617
 #: frontend/src/components/Settings/Settings.vue:206
@@ -2056,7 +2056,7 @@ msgstr "Escuro"
 #: frontend/src/components/Settings/DashboardSettings.vue:6
 #: frontend/src/components/Settings/Settings.vue:127
 msgid "Dashboard"
-msgstr "Dashboard"
+msgstr "Painel de informação"
 
 #: frontend/src/components/Settings/DashboardSettings.vue:70
 msgid "Dashboard Currency"
@@ -2736,15 +2736,15 @@ msgstr "Editar layout dos campos"
 
 #: frontend/src/components/Controls/Grid.vue:57
 msgid "Edit Grid Fields"
-msgstr ""
+msgstr "Editar campos da tabela"
 
 #: frontend/src/components/Controls/GridFieldsEditorModal.vue:7
 msgid "Edit Grid Fields Layout"
-msgstr ""
+msgstr "Editar disposição dos campos da tabela"
 
 #: frontend/src/components/Controls/GridRowFieldsModal.vue:7
 msgid "Edit Grid Row Fields Layout"
-msgstr ""
+msgstr "Editar disposição dos campos da linha"
 
 #: frontend/src/components/Modals/CallLogDetailModal.vue:20
 msgid "Edit Note"
@@ -2752,7 +2752,7 @@ msgstr "Editar nota"
 
 #: frontend/src/components/Modals/QuickEntryModal.vue:7
 msgid "Edit Quick Entry Layout"
-msgstr ""
+msgstr "Editar o formulário de cadastro rápido"
 
 #: frontend/src/components/Settings/Sla/EditResponseResolutionModal.vue:2
 msgid "Edit Response & Resolution"
@@ -2834,7 +2834,7 @@ msgstr "Comunicação por e-mail"
 
 #: frontend/src/components/EmailEditor.vue:222
 msgid "Email From Lead"
-msgstr ""
+msgstr "E-mail do lead"
 
 #: frontend/src/components/Settings/emailConfig.js:19
 msgid "Email ID"
@@ -3371,11 +3371,11 @@ msgstr "Falha ao carregar o layout dos campos"
 
 #: frontend/src/data/script.js:150
 msgid "Failed to load file-based form controller: {0}"
-msgstr ""
+msgstr "Falha ao carregar o controlador do formulário: {0}"
 
 #: frontend/src/data/script.js:168
 msgid "Failed to load form controller: {0}"
-msgstr ""
+msgstr "Falha ao carregar o formulário: {0}"
 
 #: frontend/src/components/Settings/EmailTemplate/EditEmailTemplate.vue:239
 msgid "Failed to rename template"
@@ -3474,11 +3474,11 @@ msgstr "O arquivo \"{0}\" foi ignorado devido a um tipo de arquivo inválido"
 
 #: frontend/src/components/FilesUploader/FilesUploaderArea.vue:355
 msgid "File \"{0}\" was skipped because only {1} uploads are allowed"
-msgstr ""
+msgstr "O arquivo \"{0}\" foi ignorado porque só são permitidos {1} envios"
 
 #: frontend/src/components/FilesUploader/FilesUploaderArea.vue:360
 msgid "File \"{0}\" was skipped because only {1} uploads are allowed for DocType \"{2}\""
-msgstr ""
+msgstr "O arquivo \"{0}\" foi ignorado porque só são permitidos {1} envios em \"{2}\""
 
 #: frontend/src/components/Filter.vue:6
 msgid "Filter"
@@ -3585,11 +3585,11 @@ msgstr "Script do formulário atualizado com sucesso"
 #. Name of a Workspace
 #: crm/fcrm/workspace/frappe_crm/frappe_crm.json
 msgid "Frappe CRM"
-msgstr "Panda Project"
+msgstr "Moneta"
 
 #: frontend/src/components/Layouts/AppSidebar.vue:638
 msgid "Frappe CRM mobile"
-msgstr "Panda Project mobile"
+msgstr "Moneta no celular"
 
 #: frontend/src/components/Settings/emailConfig.js:81
 msgid "Frappe Mail Site"
@@ -3866,11 +3866,11 @@ msgstr "Ícone"
 
 #: frontend/src/components/Settings/emailConfig.js:61
 msgid "If enabled, a lead will be automatically created when an incoming email is received from an unknown contact."
-msgstr ""
+msgstr "Se ligado, um lead é criado quando chega e-mail de um contato desconhecido."
 
 #: frontend/src/components/Settings/emailConfig.js:53
 msgid "If enabled, all outgoing emails will be sent from this account. Note: Only one account can be default outgoing."
-msgstr ""
+msgstr "Se ligado, todos os e-mails saem por esta conta. Só uma conta pode ser a padrão de envio."
 
 #: frontend/src/components/Settings/emailConfig.js:45
 msgid "If enabled, all replies to your company (eg: replies@yourcompany.com) will come to this account. Note: Only one account can be default incoming."
@@ -3878,11 +3878,11 @@ msgstr "Se ativado, todas as respostas para sua empresa (por exemplo: replies@yo
 
 #: frontend/src/components/Settings/emailConfig.js:31
 msgid "If enabled, emails will be pulled from this account."
-msgstr ""
+msgstr "Se ligado, os e-mails desta conta são recebidos no programa."
 
 #: frontend/src/components/Settings/emailConfig.js:37
 msgid "If enabled, outgoing emails can be sent from this account."
-msgstr ""
+msgstr "Se ligado, dá para enviar e-mails por esta conta."
 
 #. Label of the image (Attach Image) field in DocType 'CRM Lead'
 #. Label of the image (Attach Image) field in DocType 'CRM Product'
@@ -4014,7 +4014,7 @@ msgstr ""
 
 #: frontend/src/components/Controls/GeolocationControl.vue:122
 msgid "Invalid GeoJSON"
-msgstr ""
+msgstr "GeoJSON inválido"
 
 #: frontend/src/components/Settings/ERPNextSettings.vue:495
 msgid "Invalid Site URL"
@@ -5721,7 +5721,7 @@ msgstr "As senhas coincidem"
 #: frontend/src/components/Settings/EmailTemplate/EditEmailTemplate.vue:38
 #: frontend/src/components/Settings/EmailTemplate/NewEmailTemplate.vue:38
 msgid "Payment Reminder"
-msgstr ""
+msgstr "Lembrete de pagamento"
 
 #: frontend/src/components/Settings/EmailTemplate/NewEmailTemplate.vue:69
 msgid "Payment Reminder from Frappé - (#{{ name }})"
@@ -6973,19 +6973,19 @@ msgstr "Para configurar o Outlook é preciso ativar a verificação em duas etap
 
 #: frontend/src/components/Settings/emailConfig.js:122
 msgid "Setting up Sendgrid requires you to enable two factor authentication and app specific passwords. Read more"
-msgstr ""
+msgstr "Para configurar o Sendgrid, ative a verificação em duas etapas e crie uma senha de app. Saiba mais"
 
 #: frontend/src/components/Settings/emailConfig.js:131
 msgid "Setting up Sparkpost requires you to enable two factor authentication and app specific passwords. Read more"
-msgstr ""
+msgstr "Para configurar o Sparkpost, ative a verificação em duas etapas e crie uma senha de app. Saiba mais"
 
 #: frontend/src/components/Settings/emailConfig.js:140
 msgid "Setting up Yahoo requires you to enable two factor authentication and app specific passwords. Read more"
-msgstr ""
+msgstr "Para configurar o Yahoo, ative a verificação em duas etapas e crie uma senha de app. Saiba mais"
 
 #: frontend/src/components/Settings/emailConfig.js:149
 msgid "Setting up Yandex requires you to enable two factor authentication and app specific passwords. Read more"
-msgstr ""
+msgstr "Para configurar o Yandex, ative a verificação em duas etapas e crie uma senha de app. Saiba mais"
 
 #: frontend/src/components/Settings/GeneralSettings.vue:161
 msgid "Setting updated successfully"
@@ -7074,7 +7074,7 @@ msgstr "Como você removeu {0} dos responsáveis, {0} também foi removido."
 
 #: frontend/src/components/AssignTo.vue:76
 msgid "Since you removed {0} from the assignee, the {0} has been changed to the next available assignee {1}."
-msgstr ""
+msgstr "Como você removeu {0} dos responsáveis, {0} passou para o próximo responsável disponível, {1}."
 
 #: frontend/src/components/Settings/ERPNextSettings.vue:66
 msgid "Site URL"
@@ -8167,7 +8167,7 @@ msgstr "Mensagem de boas-vindas"
 
 #: frontend/src/pages/PersonaForm.vue:132
 msgid "Welcome to Frappe CRM"
-msgstr "Bem-vindo ao Panda Project"
+msgstr "Bem-vindo à Moneta"
 
 #: frontend/src/pages/Welcome.vue:4
 msgid "Welcome {0}, lets add your first lead"
@@ -8311,7 +8311,7 @@ msgstr ""
 
 #: frontend/src/pages/NotPermitted.vue:12
 msgid "You do not have enough permissions to access Frappe CRM. Please contact your administrator if you believe this is an error."
-msgstr "Você não tem permissão suficiente para acessar o Panda Project. Fale com o administrador se acredita que isto é um erro."
+msgstr "Você não tem permissão suficiente para acessar a Moneta. Fale com o administrador se acredita que isto é um erro."
 
 #: crm/integrations/exotel/handler.py:92
 msgid "You do not have mobile number set in your Telephony Agent"
@@ -8319,7 +8319,7 @@ msgstr ""
 
 #: crm/www/crm.py:18
 msgid "You do not have permission to access Frappe CRM"
-msgstr "Você não tem permissão para acessar o Panda Project"
+msgstr "Você não tem permissão para acessar a Moneta"
 
 #: frontend/src/data/document.js:45
 msgid "You do not have permission to access this document"
@@ -8908,23 +8908,23 @@ msgstr "{0}% concluído"
 
 #: frontend/src/utils/scriptHelpers.js:43
 msgid "⚠️ Avoid using \"trigger\" as a field name — it conflicts with the built-in trigger() method."
-msgstr ""
+msgstr "⚠️ Não use \"trigger\" como nome de campo: conflita com o método trigger()."
 
 #: frontend/src/utils/scriptHelpers.js:55
 msgid "⚠️ Method \"{0}\" not found in class."
-msgstr ""
+msgstr "⚠️ Método \"{0}\" não encontrado."
 
 #: frontend/src/data/script.js:116
 msgid "⚠️ No class found for doctype: {0}, it is mandatory to have a class for the parent doctype. it can be empty, but it should be present."
-msgstr ""
+msgstr "⚠️ Falta a classe do registro {0}. Ela é obrigatória, mesmo vazia."
 
 #: frontend/src/data/script.js:249
 msgid "⚠️ No data found for parent field: {0}"
-msgstr ""
+msgstr "⚠️ Sem dados no campo principal: {0}"
 
 #: frontend/src/data/script.js:257
 msgid "⚠️ No row found for idx: {0} in parent field: {1}"
-msgstr ""
+msgstr "⚠️ Linha {0} não encontrada no campo {1}"
 
 #: panda
 msgid "Project Name"
@@ -9455,8 +9455,8 @@ msgid "Authorized redirect URIs (paste all in Google)"
 msgstr "URIs de redirecionamento autorizadas (cole todas no Google)"
 
 #: panda
-msgid "Payment PDFs are mirrored to Drive: Panda Project / Project / Financeiro / Parcela N - MM-YYYY. Only files created by the program are visible to it."
-msgstr "Os PDFs de pagamento são copiados para o Drive: Panda Project / Projeto / Financeiro / Parcela N - MM-AAAA. O programa só enxerga os arquivos que ele mesmo criou."
+msgid "Payment PDFs are mirrored to Drive: {0} / Project / Financeiro / Parcela N - MM-YYYY. Only files created by the program are visible to it."
+msgstr "Os PDFs de pagamento são copiados para o Drive: {0} / Projeto / Financeiro / Parcela N - MM-AAAA. O programa só enxerga os arquivos que ele mesmo criou."
 
 #: panda
 msgid "Connected"
@@ -10223,3 +10223,739 @@ msgstr "Abrir esta pasta no Google Drive"
 
 msgid "Essa pasta ainda não foi copiada ao Drive."
 msgstr "Essa pasta ainda não foi copiada ao Drive."
+
+#: panda
+msgid "Email accounts"
+msgstr "Contas de e-mail"
+
+#: panda
+msgid "Mailboxes"
+msgstr "Caixas de e-mail"
+
+#: panda
+msgid "Search mail"
+msgstr "Buscar nos e-mails"
+
+#: panda
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+#: panda
+msgid "selected"
+msgstr "selecionado(s)"
+
+#: panda
+msgid "Remove star"
+msgstr "Tirar estrela"
+
+#: panda
+msgid "Add star"
+msgstr "Marcar com estrela"
+
+#: panda
+msgid "Starred"
+msgstr "Com estrela"
+
+#: panda
+msgid "Archived"
+msgstr "Arquivados"
+
+#: panda
+msgid "Archive"
+msgstr "Arquivar"
+
+#: panda
+msgid "Trash"
+msgstr "Lixeira"
+
+#: panda
+msgid "Move to inbox"
+msgstr "Mover para a entrada"
+
+#: panda
+msgid "Moved to inbox"
+msgstr "Movido para a caixa de entrada"
+
+#: panda
+msgid "Moved to trash"
+msgstr "Movido para a lixeira"
+
+#: panda
+msgid "Marked as spam"
+msgstr "Marcado como spam"
+
+#: panda
+msgid "Mark as read"
+msgstr "Marcar como lida"
+
+#: panda
+msgid "(no subject)"
+msgstr "(sem assunto)"
+
+#: panda
+msgid "New message"
+msgstr "Nova mensagem"
+
+#: panda
+msgid "name@example.com"
+msgstr "nome@exemplo.com"
+
+#: panda
+msgid "Write your message..."
+msgstr "Escreva sua mensagem..."
+
+#: panda
+msgid "Sending..."
+msgstr "Enviando..."
+
+#: panda
+msgid "Spam"
+msgstr "Spam"
+
+#: panda
+msgid "More"
+msgstr "Mais"
+
+#: panda
+msgid "Previous"
+msgstr "Anterior"
+
+#: panda
+msgid "Next"
+msgstr "Próximo"
+
+#: panda
+msgid "more"
+msgstr "mais"
+
+#: panda
+msgid "Reply to email"
+msgstr "Responder"
+
+#: panda
+msgid "Search files"
+msgstr "Buscar arquivos"
+
+#: panda
+msgid "Collapse all"
+msgstr "Recolher tudo"
+
+#: panda
+msgid "Expand all"
+msgstr "Abrir tudo"
+
+#: panda
+msgid "Size"
+msgstr "Tamanho"
+
+#: panda
+msgid "No files found"
+msgstr "Nenhum arquivo encontrado"
+
+#: panda
+msgid "installment"
+msgstr "parcela"
+
+#: panda
+msgid "installments"
+msgstr "parcelas"
+
+#: panda
+msgid "file"
+msgstr "arquivo"
+
+#: panda
+msgid "files"
+msgstr "arquivos"
+
+#: panda
+msgid "Download this month (ZIP)"
+msgstr "Baixar este mês (ZIP)"
+
+#: panda
+msgid "Download this folder (ZIP)"
+msgstr "Baixar esta pasta (ZIP)"
+
+#: panda
+msgid "No date"
+msgstr "Sem data"
+
+#: panda
+msgid "Conversations"
+msgstr "Conversas"
+
+#: panda
+msgid "unread"
+msgstr "não lidas"
+
+#: panda
+msgid "Search conversations"
+msgstr "Buscar conversas"
+
+#: panda
+msgid "No conversations found"
+msgstr "Nenhuma conversa encontrada"
+
+#: panda
+msgid "Contact details"
+msgstr "Dados do contato"
+
+#: panda
+msgid "Enter sends · Shift+Enter breaks the line"
+msgstr "Enter envia · Shift+Enter quebra a linha"
+
+#: panda
+msgid "Not in contacts yet"
+msgstr "Ainda não está nos contatos"
+
+#: panda
+msgid "Linked supplier"
+msgstr "Fornecedor vinculado"
+
+#: panda
+msgid "Add to supplier"
+msgstr "Adicionar ao fornecedor"
+
+#: panda
+msgid "This conversation is linked to"
+msgstr "Esta conversa está ligada a"
+
+#: panda
+msgid "Mark as supplier"
+msgstr "Marcar como fornecedor"
+
+#: panda
+msgid "Choose the supplier this number belongs to."
+msgstr "Escolha de qual fornecedor é este número."
+
+#: panda
+msgid "Create new supplier from this conversation"
+msgstr "Criar fornecedor novo com esta conversa"
+
+#: panda
+msgid "Found in the conversation"
+msgstr "Encontrado na conversa"
+
+#: panda
+msgid "Complete registration"
+msgstr "Preencher cadastro"
+
+#: panda
+msgid "Registration complete."
+msgstr "Cadastro completo."
+
+#: panda
+msgid "Missing from the registration. Check what you want to ask for:"
+msgstr "Falta no cadastro. Marque o que você quer pedir:"
+
+#: panda
+msgid "Sign the message as"
+msgstr "Assinar a mensagem como"
+
+#: panda
+msgid "Send request on WhatsApp"
+msgstr "Enviar pedido pelo WhatsApp"
+
+#: panda
+msgid "Send request"
+msgstr "Enviar pedido"
+
+#: panda
+msgid "Registration data"
+msgstr "Dados do cadastro"
+
+#: panda
+msgid "missing"
+msgstr "falta"
+
+#: panda
+msgid "Save registration"
+msgstr "Salvar cadastro"
+
+#: panda
+msgid "No project linked"
+msgstr "Nenhum projeto vinculado"
+
+#: panda
+msgid "Request sent"
+msgstr "Pedido enviado"
+
+#: panda
+msgid "Supplier linked"
+msgstr "Fornecedor vinculado"
+
+#: panda
+msgid "Change supplier"
+msgstr "Trocar"
+
+#: panda
+msgid "Name or company name"
+msgstr "Nome ou razão social"
+
+#: panda
+msgid "Trade name"
+msgstr "Nome fantasia"
+
+#: panda
+msgid "optional"
+msgstr "opcional"
+
+#: panda
+msgid "CPF or CNPJ"
+msgstr "CPF ou CNPJ"
+
+#: panda
+msgid "PIX key"
+msgstr "Chave PIX"
+
+#: panda
+msgid "Choose the kind of key"
+msgstr "Escolha o tipo da chave"
+
+#: panda
+msgid "Type the PIX key"
+msgstr "Digite a chave PIX"
+
+#: panda
+msgid "Key in use"
+msgstr "Chave usada"
+
+#: panda
+msgid "Fill in the field above that this key uses."
+msgstr "Preencha acima o campo que esta chave usa."
+
+#: panda
+msgid "Social networks"
+msgstr "Redes sociais"
+
+#: panda
+msgid "Link or name"
+msgstr "Link ou nome"
+
+#: panda
+msgid "user or link"
+msgstr "usuário ou link"
+
+#: panda
+msgid "Required data complete."
+msgstr "Dados obrigatórios completos."
+
+#: panda
+msgid "Supplier registration"
+msgstr "Cadastro do fornecedor"
+
+#: panda
+msgid "Registration"
+msgstr "Cadastro"
+
+#: panda
+msgid "item missing"
+msgstr "item faltando"
+
+#: panda
+msgid "items missing"
+msgstr "itens faltando"
+
+#: panda
+msgid "Complete"
+msgstr "Completo"
+
+#: panda
+msgid "Other network"
+msgstr "Outra"
+
+#: panda
+msgid "Back to Janus"
+msgstr "Voltar ao Janus"
+
+#: panda
+msgid "Back to {0}"
+msgstr "Voltar para {0}"
+
+#: panda
+msgid "Back to connections"
+msgstr "Voltar às conexões"
+
+#: panda
+msgid "Agents"
+msgstr "Agentes"
+
+#: panda
+msgid "Failed to load activities"
+msgstr "Não foi possível carregar as atividades"
+
+#: panda
+msgid "No Activities Found"
+msgstr "Nenhuma atividade encontrada"
+
+#: panda
+msgid "No Emails Found"
+msgstr "Nenhum e-mail encontrado"
+
+#: panda
+msgid "No Comments Found"
+msgstr "Nenhum comentário encontrado"
+
+#: panda
+msgid "No Data Fields Added Yet"
+msgstr "Nenhum campo de dados adicionado"
+
+#: panda
+msgid "No Call History"
+msgstr "Sem histórico de ligações"
+
+#: panda
+msgid "No Notes Found"
+msgstr "Nenhuma nota encontrada"
+
+#: panda
+msgid "No Tasks Found"
+msgstr "Nenhuma tarefa encontrada"
+
+#: panda
+msgid "No Attachments Found"
+msgstr "Nenhum anexo encontrado"
+
+#: panda
+msgid "No WhatsApp Messages Found"
+msgstr "Nenhuma mensagem de WhatsApp encontrada"
+
+#: panda
+msgid "There are no activities to display here. Go ahead and make some changes."
+msgstr "Não há atividades para mostrar aqui. Faça alguma alteração."
+
+#: panda
+msgid "No emails found in your inbox. New messages will appear here soon."
+msgstr "Nenhum e-mail na caixa de entrada. As novas mensagens aparecem aqui."
+
+#: panda
+msgid "Be the first to add one."
+msgstr "Seja o primeiro a adicionar."
+
+#: panda
+msgid "No data fields have been added yet."
+msgstr "Nenhum campo de dados foi adicionado."
+
+#: panda
+msgid "No recent calls to display. Log a call or call someone now!"
+msgstr "Nenhuma ligação recente. Registre uma ligação ou ligue para alguém."
+
+#: panda
+msgid "Nothing here for now. Add a note to keep track of things."
+msgstr "Nada por aqui ainda. Adicione uma nota para acompanhar o assunto."
+
+#: panda
+msgid "Nothing to do at the moment. Start organizing by adding one here."
+msgstr "Nada a fazer agora. Comece a se organizar adicionando uma aqui."
+
+#: panda
+msgid "No files have been attached yet. Upload files to see them here."
+msgstr "Nenhum arquivo anexado. Envie arquivos para vê-los aqui."
+
+#: panda
+msgid "Start a conversation now!"
+msgstr "Comece uma conversa!"
+
+#: panda
+msgid "Are you sure you want to make this attachment {0}?"
+msgstr "Tem certeza de que quer tornar este anexo {0}?"
+
+#: panda
+msgid "No quotations yet"
+msgstr "Nenhum orçamento ainda"
+
+#: panda
+msgid "Create a quotation from this deal to see it here."
+msgstr "Crie um orçamento a partir deste projeto para vê-lo aqui."
+
+#: panda
+msgid "Valid till {0}"
+msgstr "Válido até {0}"
+
+#: panda
+msgid "Quotations"
+msgstr "Orçamentos"
+
+#: panda
+msgid "Since you added a new assignee, the {0} has been set to {1}."
+msgstr "Como você adicionou um novo responsável, {0} foi definido como {1}."
+
+#: panda
+msgid "Unable to update assignment"
+msgstr "Não foi possível atualizar o responsável"
+
+#: panda
+msgid "Are you sure you want to delete {0} items?"
+msgstr "Tem certeza de que quer excluir {0} itens?"
+
+#: panda
+msgid "Are you sure you want to delete {0} linked doc(s)?"
+msgstr "Tem certeza de que quer excluir {0} registro(s) vinculado(s)?"
+
+#: panda
+msgid "Are you sure you want to unlink {0} linked doc(s)?"
+msgstr "Tem certeza de que quer desvincular {0} registro(s)?"
+
+#: panda
+msgid "Are you sure you want to delete {0} - {1}?"
+msgstr "Tem certeza de que quer excluir {0} - {1}?"
+
+#: panda
+msgid "{0} deleted successfully"
+msgstr "{0} excluído com sucesso"
+
+#: panda
+msgid "Are you sure you want to convert {0} lead(s) to deal(s)?"
+msgstr "Tem certeza de que quer converter {0} lead(s) em projeto(s)?"
+
+#: panda
+msgid "Are you sure you want to clear assignment for {0} item(s)?"
+msgstr "Tem certeza de que quer remover os responsáveis de {0} item(ns)?"
+
+#: panda
+msgid "Are you sure you want to delete \"{0}\" view?"
+msgstr "Tem certeza de que quer excluir a visualização \"{0}\"?"
+
+#: panda
+msgid "Search records or type a command..."
+msgstr "Busque registros ou digite um comando..."
+
+#: panda
+msgid "Searching..."
+msgstr "Buscando..."
+
+#: panda
+msgid "No results for \"{0}\""
+msgstr "Nenhum resultado para \"{0}\""
+
+#: panda
+msgid "Type to search"
+msgstr "Digite para buscar"
+
+#: panda
+msgid "{0} overdue"
+msgstr "{0} em atraso"
+
+#: panda
+msgid "Unable to run command"
+msgstr "Não foi possível executar o comando"
+
+#: panda
+msgid "Hi John, \n\nCan you please provide more details on this..."
+msgstr "Olá, João,\n\nVocê pode passar mais detalhes sobre isto..."
+
+#: panda
+msgid "e.g. @gmail.com"
+msgstr "ex.: @gmail.com"
+
+#: panda
+msgid "e.g. Open, Replied"
+msgstr "ex.: Aberto, Respondido"
+
+#: panda
+msgid "(required)"
+msgstr "(obrigatório)"
+
+#: panda
+msgid "Type an email address to invite"
+msgstr "Digite um e-mail para convidar"
+
+#: panda
+msgid "email already exists"
+msgstr "este e-mail já existe"
+
+#: panda
+msgid "Table MultiSelect requires a Table with at least one Link field"
+msgstr "A seleção múltipla exige uma tabela com ao menos um campo de vínculo"
+
+#: panda
+msgid "Value already exists"
+msgstr "Este valor já existe"
+
+#: panda
+msgid "Enter a valid phone number"
+msgstr "Informe um telefone válido"
+
+#: panda
+msgid "Use custom value"
+msgstr "Usar outro valor"
+
+#: panda
+msgid "Use \"{0}\""
+msgstr "Usar \"{0}\""
+
+#: panda
+msgid "Remove and move columns to {0} section"
+msgstr "Remover e mover as colunas para a seção {0}"
+
+#: panda
+msgid "Error Uploading File"
+msgstr "Erro ao enviar o arquivo"
+
+#: panda
+msgid "File \"{0}\" was skipped because size exceeds {1} MB"
+msgstr "O arquivo \"{0}\" foi ignorado porque passa de {1} MB"
+
+#: panda
+msgid "Document ID, not the full name"
+msgstr "Código do registro, não o nome completo"
+
+#: panda
+msgid "Mobile number should be a number"
+msgstr "O celular deve conter apenas números"
+
+#: panda
+msgid "Edit deal's mandatory fields layout"
+msgstr "Editar os campos obrigatórios do projeto"
+
+#: panda
+msgid "Edit "
+msgstr "Editar "
+
+#: panda
+msgid "Create "
+msgstr "Criar "
+
+#: panda
+msgid "Could not create document"
+msgstr "Não foi possível criar o registro"
+
+#: panda
+msgid "Could not update document"
+msgstr "Não foi possível atualizar o registro"
+
+#: panda
+msgid "Failed to update {0} record(s): {1}"
+msgstr "Falha ao atualizar {0} registro(s): {1}"
+
+#: panda
+msgid "Bulk operation is enqueued in background. Failures, if any, are recorded in Error Log."
+msgstr "A operação em lote está na fila. Se houver falhas, ficam no registro de erros."
+
+#: panda
+msgid "Please provide a reason for marking this {0} as lost"
+msgstr "Informe o motivo de marcar este {0} como perdido"
+
+#: panda
+msgid "Current icon"
+msgstr "Ícone atual"
+
+#: panda
+msgid "Replace with an icon..."
+msgstr "Trocar por um ícone..."
+
+#: panda
+msgid "Select an icon..."
+msgstr "Escolha um ícone..."
+
+#: panda
+msgid "Could not save, try again"
+msgstr "Não foi possível salvar, tente de novo"
+
+#: panda
+msgid "Select Country to see state options"
+msgstr "Escolha o país para ver os estados"
+
+#: panda
+msgid "Primary email address updated"
+msgstr "E-mail principal atualizado"
+
+#: panda
+msgid "Primary mobile number updated"
+msgstr "Celular principal atualizado"
+
+#: panda
+msgid "Email address added"
+msgstr "E-mail adicionado"
+
+#: panda
+msgid "Mobile number added"
+msgstr "Celular adicionado"
+
+#: panda
+msgid "Email address updated"
+msgstr "E-mail atualizado"
+
+#: panda
+msgid "Mobile number updated"
+msgstr "Celular atualizado"
+
+#: panda
+msgid "Email address removed"
+msgstr "E-mail removido"
+
+#: panda
+msgid "Mobile number removed"
+msgstr "Celular removido"
+
+#: panda
+msgid "Please enter a valid email address"
+msgstr "Informe um e-mail válido"
+
+#: panda
+msgid "Please enter a valid phone number"
+msgstr "Informe um telefone válido"
+
+#: panda
+msgid "Choose the email service provider you want to configure."
+msgstr "Escolha o provedor de e-mail que você quer configurar."
+
+#: panda
+msgid "Email account created successfully"
+msgstr "Conta de e-mail criada"
+
+#: panda
+msgid "Failed to create email account: invalid credentials"
+msgstr "Não foi possível criar a conta: usuário ou senha inválidos"
+
+#: panda
+msgid "Email account updated successfully"
+msgstr "Conta de e-mail atualizada"
+
+#: panda
+msgid "Failed to update email account: invalid credentials"
+msgstr "Não foi possível atualizar a conta: usuário ou senha inválidos"
+
+#: panda
+msgid "Setting up Frappe Mail requires you to have an API key and API secret for your email account. Read more"
+msgstr "Para configurar o Frappe Mail, é preciso ter a chave e o segredo de API da conta. Saiba mais"
+
+#: panda
+msgid "An Error Occurred"
+msgstr "Ocorreu um erro"
+
+#: panda
+msgid "Set status: {0}"
+msgstr "Definir situação: {0}"
+
+#: panda
+msgid "Cannot convert a lost lead to deal"
+msgstr "Um lead perdido não pode virar projeto"
+
+#: panda
+msgid "Recording not available"
+msgstr "Gravação não disponível"
+
+#: panda
+msgid "Call connected, but the call log could not be saved. Please contact your administrator."
+msgstr "A ligação foi feita, mas o registro não pôde ser salvo. Avise o administrador."
+
+#: panda
+msgid "Add {0}..."
+msgstr "Adicionar {0}..."
+
+#: panda
+msgid "Select {0}..."
+msgstr "Selecione {0}..."
+
+#: panda
+msgid "Only an administrator can change settings."
+msgstr "Só um administrador altera as configurações."
+
+#: panda
+msgid "Type the tag name in the field and click to create it."
+msgstr "Digite o nome da tag no campo e clique para criá-la."
+
+#: panda
+msgid "Could not create the tag."
+msgstr "Não foi possível criar a tag."

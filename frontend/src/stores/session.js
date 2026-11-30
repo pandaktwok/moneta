@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { createResource } from 'frappe-ui'
 import router from '@/router'
+import { janusUrl } from '@/composables/janus'
 import { ref, computed } from 'vue'
 
 export const sessionStore = defineStore('crm-session', () => {
@@ -32,7 +33,8 @@ export const sessionStore = defineStore('crm-session', () => {
     url: 'logout',
     onSuccess() {
       user.value = null
-      window.location.href = '/login?redirect-to=/crm'
+      // Quem veio do Janus não tem senha aqui: ao sair, volta para lá.
+      window.location.href = janusUrl() || '/login?redirect-to=/crm'
     },
   })
 

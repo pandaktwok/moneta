@@ -160,7 +160,7 @@ export function formatNumber(v, format, decimals) {
 }
 
 export function formatCompactNumber(value, maximumFractionDigits = 1) {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('pt-BR', {
     notation: 'compact',
     maximumFractionDigits,
   }).format(flt(value))

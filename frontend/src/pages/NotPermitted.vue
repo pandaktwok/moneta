@@ -18,13 +18,16 @@
       <Button
         class="mt-5 w-full"
         variant="solid"
-        :label="__('Login with Different Account')"
-        @click="logout.submit()"
+        :label="
+          janusUrl() ? rotuloVoltar() : __('Login with Different Account')
+        "
+        @click="janusUrl() ? backToJanus() : logout.submit()"
       />
     </div>
   </div>
 </template>
 <script setup>
 import { sessionStore } from '@/stores/session'
+import { janusUrl, backToJanus, rotuloVoltar } from '@/composables/janus'
 const { logout } = sessionStore()
 </script>

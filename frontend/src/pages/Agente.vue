@@ -6,7 +6,7 @@
     </template>
   </LayoutHeader>
 
-  <div class="mx-auto flex h-[calc(100vh-3.5rem)] max-w-3xl flex-col">
+  <div class="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col">
     <div class="border-b bg-surface-gray-1 px-4 py-2 text-xs text-ink-gray-6">
       {{ __('Help assistant: it teaches how to use the program and cannot see your projects, contacts or amounts.') }}
     </div>
@@ -16,6 +16,9 @@
     <div ref="box" class="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
       <div v-if="!items.length && ready" class="text-sm text-ink-gray-5">
         {{ __('Ask something like: how do I register a payment?') }}
+      </div>
+      <div v-if="!items.length" class="flex justify-center pt-16">
+        <MonetaMarca class="h-52" />
       </div>
       <div v-for="(m, i) in items" :key="i" class="flex" :class="m.role === 'user' ? 'justify-end' : 'justify-start'">
         <div
@@ -44,6 +47,7 @@
 </template>
 
 <script setup>
+import MonetaMarca from '@/components/MonetaMarca.vue'
 import LayoutHeader from '@/components/LayoutHeader.vue'
 import { Breadcrumbs, Button, FormControl, call, toast } from 'frappe-ui'
 import { showSettings, activeSettingsPage } from '@/composables/settings'

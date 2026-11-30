@@ -249,15 +249,25 @@ def get_files(deal: str):
 			rotulo = f"Parcela {n} - {due.strftime('%m-%Y')}" if due else f"Parcela {n}"
 			pasta = pastas[(line, n)] = {
 				"label": rotulo,
+				"month": due.strftime("%Y-%m") if due else "",
 				"line": line,
 				"number": int(n),
 				"supplier": frappe.db.get_value("CRM Payment Line", line, "supplier"),
 				"files": [],
 			}
 		pasta["files"].append(
-			{"name": f.name, "file_name": f.file_name, "size": f.file_size, "undone": desfeito}
+			{"name": f.name, "file_name": f.file_name, "size": f.file_size, "undone": desfeito, "date": str(f.creation)[:10]}
 		)
-	return {"folder": "Financeiro", "folders": sorted(pastas.values(), key=lambda p: (p["supplier"] or "", p["number"]))}
+	ordenadas = sorted(pastas.values(), key=lambda p: (p["supplier"] or "", p["number"]))
+	# Gerenciador por mes: mes mais recente primeiro; dentro dele, as parcelas (so as que tem arquivo).
+	meses = {}
+	for p in ordenadas:
+		meses.setdefault(p["month"], []).append(p)
+	return {
+		"folder": "Financeiro",
+		"folders": ordenadas,
+		"months": [{"key": k, "folders": meses[k]} for k in sorted(meses, reverse=True)],
+	}
 
 
 def _permitido(file_name: str):
@@ -280,8 +290,8 @@ def download(file: str):
 
 
 @frappe.whitelist()
-def download_zip(deal: str, line: str | None = None, number=None):
-	"""ZIP de uma pasta (linha + numero) ou de todo o Financeiro do projeto."""
+def download_zip(deal: str, line: str | None = None, number=None, month: str | None = None):
+	"""ZIP de uma pasta (linha + numero), de um mes (AAAA-MM) ou de todo o Financeiro do projeto."""
 	finance._check(deal, "read")
 	admin = _eh_admin()
 	buf = io.BytesIO()
@@ -295,6 +305,8 @@ def download_zip(deal: str, line: str | None = None, number=None):
 			if line and (ln != line or (number is not None and int(n) != int(number))):
 				continue
 			due = frappe.db.get_value("CRM Payment Installment", {"parent": ln, "number": int(n)}, "due_date")
+			if month and (due.strftime("%Y-%m") if due else "") != month:
+				continue
 			pasta = f"Parcela {n} - {due.strftime('%m-%Y')}" if due else f"Parcela {n}"
 			caminho = f"Financeiro/{pasta}/{item.file_name}"
 			base, i = caminho, 2
@@ -305,7 +317,7 @@ def download_zip(deal: str, line: str | None = None, number=None):
 			z.writestr(caminho, frappe.get_doc("File", item.name).get_content())
 	if not usados:
 		frappe.throw(_("Nenhum arquivo para baixar"))
-	frappe.response.filename = "Financeiro.zip" if not line else "Parcela.zip"
+	frappe.response.filename = "Parcela.zip" if line else (f"Financeiro {month}.zip" if month else "Financeiro.zip")
 	frappe.response.filecontent = buf.getvalue()
 	frappe.response.type = "download"
 	frappe.response.display_content_as = "attachment"

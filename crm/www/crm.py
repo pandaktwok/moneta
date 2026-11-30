@@ -71,6 +71,7 @@ def get_boot():
 			"frappe_version": frappe.__version__,
 			"has_automation_engine": HAS_AUTOMATION_ENGINE,
 			"default_route": get_default_route(),
+			"janus_url": frappe.conf.get("janus_url") or "",
 			"site_name": frappe.local.site,
 			"socketio_port": frappe.conf.socketio_port,
 			"read_only_mode": frappe.flags.read_only,

@@ -6,7 +6,6 @@ import router from '@/router'
 import { activeSettingsPage, showSettings } from '@/composables/settings'
 import { useBroadcast } from '@/composables/useBroadcast'
 import { useDoctypeModal } from '@/composables/doctypeModal'
-import { isWhatsappInstalled } from '@/composables/whatsapp'
 import {
   commandPaletteOpen,
   commandPaletteQuery,
@@ -44,50 +43,9 @@ const RECORD_ICONS = {
   'CRM Organization': OrganizationsIcon,
 }
 
-const SETTINGS_SECTIONS = [
-  {
-    title: 'My settings',
-    pages: [
-      ['Profile', 'circle-user'],
-      ['Preferences', 'sliders-horizontal'],
-      ['Templates', 'notepad-text'],
-      ['Telephony', 'phone'],
-    ],
-  },
-  {
-    title: 'Workspace',
-    manager: true,
-    pages: [
-      ['General', 'settings'],
-      ['Brand', 'palette'],
-      ['Dashboard', 'layout-dashboard'],
-      ['Defaults', 'list-checks'],
-      ['Home Actions', 'house'],
-    ],
-  },
-  {
-    title: 'Team',
-    manager: true,
-    pages: [
-      ['Users', 'users'],
-      ['Invite User', 'user-plus'],
-      ['Sales Hierarchy', 'network'],
-      ...(window.has_automation_engine
-        ? [['Workflow Automations', 'workflow']]
-        : []),
-      ['Assignment Rules', 'git-branch'],
-    ],
-  },
-  {
-    title: 'Integrations',
-    manager: true,
-    pages: [
-      ['SLA Policies', 'timer'],
-      ['Accounts', 'at-sign'],
-      ['ERPNext', 'blocks'],
-      ['Lead Syncing', 'refresh-cw'],
-    ],
-  },
+const SETTINGS_PAGES = [
+  ['Connections', 'plug'],
+  ['AI Agent', 'bot'],
 ]
 
 export function useCRMCommands() {
@@ -95,15 +53,14 @@ export function useCRMCommands() {
   const { emit } = useBroadcast()
   const { showModal } = useDoctypeModal()
   const { user } = sessionStore()
-  const { isManager } = usersStore()
+  const { isAdmin } = usersStore()
   const state = createSearchState()
   const context = {
     capture,
     emit,
     showModal,
     user,
-    isManager,
-    whatsappInstalled: isWhatsappInstalled,
+    isAdmin,
     state,
   }
   setCommandPaletteProvider(() => buildCommands(context))
@@ -122,8 +79,7 @@ function createSearchState() {
 }
 
 function buildCommands(context) {
-  const { capture, emit, showModal, isManager, whatsappInstalled, state } =
-    context
+  const { capture, emit, showModal, state } = context
   const tracked = trackWith(capture)
   return ordered([
     ...(commandPaletteQuery.value.trim()
@@ -132,7 +88,7 @@ function buildCommands(context) {
     ...contextualCommands(tracked),
     ...navigationCommands(tracked),
     ...createCommands(tracked, emit, showModal),
-    ...settingsCommands(tracked, isManager, whatsappInstalled.value),
+    ...settingsCommands(tracked, context.isAdmin),
     ...(state.error.value ? [searchErrorCommand()] : []),
     ...state.recent.value.map((item) => recordCommand(item, 'Recent', tracked)),
     ...state.records.value.map((item) =>
@@ -318,7 +274,8 @@ function createRouteCommand(id, title, route, event, emit) {
   }
 }
 
-function settingsCommands(tracked, isManager, whatsappInstalled) {
+function settingsCommands(tracked, isAdmin) {
+  if (!isAdmin?.()) return []
   return [
     tracked(
       {
@@ -326,29 +283,15 @@ function settingsCommands(tracked, isManager, whatsappInstalled) {
         title: 'Settings',
         group: 'Account',
         icon: 'settings',
-        keywords:
-          'configure preferences profile users brand telephony erpnext automations',
+        keywords: 'configure connections agent',
         children: () =>
-          settingsChildren(tracked, isManager(), whatsappInstalled),
+          SETTINGS_PAGES.map(([page, icon]) =>
+            tracked(settingsChild(page, icon, 'Settings'), 'settings'),
+          ),
       },
       'settings',
     ),
   ]
-}
-
-function settingsChildren(tracked, isManager, whatsappInstalled) {
-  const sections = SETTINGS_SECTIONS.filter(
-    (section) => isManager || !section.manager,
-  )
-  const commands = sections.flatMap((section) =>
-    section.pages.map(([page, icon]) =>
-      settingsChild(page, icon, section.title),
-    ),
-  )
-  if (isManager && whatsappInstalled) {
-    commands.push(settingsChild('WhatsApp', 'message-circle', 'Integrations'))
-  }
-  return commands.map((command) => tracked(command, 'settings'))
 }
 
 function settingsChild(page, icon, group) {

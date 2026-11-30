@@ -20,12 +20,12 @@ export function parseDateRange(range: DashboardDateRange): [string, string] {
 
 export function formatter(range: DashboardDateRange) {
   const [from, to] = parseDateRange(range)
-  return `${formatRange(from)} to ${formatRange(to)}`
+  return `${formatRange(from)} a ${formatRange(to)}`
 }
 
 export function formatRange(date: string) {
   const dateObj = new Date(date)
-  return dateObj.toLocaleDateString('en-US', {
+  return dateObj.toLocaleDateString('pt-BR', {
     month: 'short',
     day: 'numeric',
     year:

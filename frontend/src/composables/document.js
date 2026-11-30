@@ -25,6 +25,22 @@ function getERPNextSetting(field) {
   })
 }
 
+async function createFundingTag(value, callback) {
+  const name = typeof value === 'string' ? value.trim() : ''
+  if (!name) {
+    toast.info(__('Type the tag name in the field and click to create it.'))
+    return
+  }
+  try {
+    const doc = await call('frappe.client.insert', {
+      doc: { doctype: 'Panda Funding Tag', tag_name: name },
+    })
+    callback?.(doc)
+  } catch (error) {
+    toast.error(error?.messages?.[0] || __('Could not create the tag.'))
+  }
+}
+
 export async function createDocument(doctype, obj, close, callback) {
   if (!doctype) return
   if (doctype === 'CRM Product' && (await shouldCreateProductInERPNext())) {
@@ -34,6 +50,8 @@ export async function createDocument(doctype, obj, close, callback) {
     return
   }
   close?.()
+  // a tag nasce direto do que foi digitado no campo
+  if (doctype === 'Panda Funding Tag') return createFundingTag(obj, callback)
   createDocumentDoctype.value = doctype
   createDocumentData.value = obj || {}
   createDocumentCallback.value = callback || null

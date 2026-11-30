@@ -6,18 +6,19 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover maximum-scale=1.0, user-scalable=no"
     />
-    <title>PandaProject</title>
+    <title>Moneta</title>
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="PandaProject" />
+    <meta name="apple-mobile-web-app-title" content="Moneta" />
     <meta name="apple-mobile-web-app-status-bar-style" content="white" />
 
     <!-- PWA -->
-    <link rel="icon" href="/assets/crm/images/brand/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/crm/images/brand/icone-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/crm/images/brand/icone-192.png" />
-    <meta name="theme-color" content="#1C1C1C" />
-    <meta property="og:title" content="PandaProject" />
-    <meta property="og:image" content="/assets/crm/images/brand/og-image.png" />
+    <link rel="icon" href="/assets/crm/images/moneta/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/crm/images/moneta/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/crm/images/moneta/icone-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/crm/images/moneta/icone-192.png" />
+    <meta name="theme-color" content="#040509" />
+    <meta property="og:title" content="Moneta" />
+    <meta property="og:image" content="/assets/crm/images/moneta/compartilhamento.png" />
     <link
       rel="apple-touch-icon"
       href="/assets/crm/manifest/apple-icon-180.png"
@@ -195,16 +196,16 @@
     />
   </head>
   <body class="sm:overscroll-y-none no-scrollbar">
-    <!-- PandaProject: tela de abertura (logo + barra) ate o programa carregar -->
+    <!-- Moneta: tela de abertura (logo + barra) ate o programa carregar -->
     <div id="panda-splash">
-      <img src="/assets/crm/images/brand/icone-256.png" alt="PandaProject" />
+      <img src="/assets/crm/images/moneta/logo-escuro.svg" alt="Moneta" />
       <div class="pp-bar"><div></div></div>
     </div>
     <style>
-      #panda-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #1c1c1c; transition: opacity .35s ease; }
-      #panda-splash img { width: 112px; height: 112px; animation: pp-in .5s ease-out both; }
-      #panda-splash .pp-bar { width: 160px; height: 4px; border-radius: 4px; background: #3b3b3b; overflow: hidden; }
-      #panda-splash .pp-bar div { height: 100%; width: 40%; border-radius: 4px; background: #ededed; animation: pp-load 1s ease-in-out infinite; }
+      #panda-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #040509; transition: opacity .35s ease; }
+      #panda-splash img { width: 220px; height: auto; animation: pp-in .5s ease-out both; }
+      #panda-splash .pp-bar { width: 160px; height: 4px; border-radius: 4px; background: #26272f; overflow: hidden; }
+      #panda-splash .pp-bar div { height: 100%; width: 40%; border-radius: 4px; background: #d2a756; animation: pp-load 1s ease-in-out infinite; }
       #panda-splash.pp-out { opacity: 0; pointer-events: none; }
       @keyframes pp-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
       @keyframes pp-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }

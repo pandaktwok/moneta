@@ -107,6 +107,12 @@
           </template>
         </FileUploader>
       </div>
+      <!-- Panda: cadastro do fornecedor e redes sociais -->
+      <ContactCadastro
+        :contact="contact.doc.name"
+        class="max-h-[60%] shrink-0 overflow-y-auto"
+        @saved="contact.reload?.()"
+      />
       <div
         v-if="sections.data"
         class="flex flex-1 flex-col justify-between overflow-hidden"
@@ -170,6 +176,7 @@
 </template>
 
 <script setup>
+import ContactCadastro from '@/components/ContactCadastro.vue'
 import ErrorPage from '@/components/ErrorPage.vue'
 import Resizer from '@/components/Resizer.vue'
 import Icon from '@/components/Icon.vue'

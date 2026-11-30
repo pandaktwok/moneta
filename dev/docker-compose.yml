@@ -25,9 +25,12 @@ services:
     volumes:
       - .:/workspace
       - ..:/repo
+      # pasta do site (senha do banco, chave das senhas guardadas e anexos): sobrevive à recriação
+      - site-data:/home/frappe/site-data
     ports:
       - 8000:8000
       - 9000:9000
 
 volumes:
   mariadb-data:
+  site-data:

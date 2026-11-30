@@ -8,6 +8,7 @@
     </div>
     <div v-if="!rows.length" class="px-3 py-6 text-center text-sm text-ink-gray-5">
       {{ loading ? __('Loading...') : __('No contacts here yet') }}
+      <MonetaMarca v-if="!loading" class="mx-auto mt-3 h-24" />
     </div>
     <button
       v-for="c in rows"
@@ -33,10 +34,11 @@
 </template>
 
 <script setup>
+import MonetaMarca from '@/components/MonetaMarca.vue'
 import { Avatar, Badge } from 'frappe-ui'
 
 defineProps({ rows: { type: Array, default: () => [] }, loading: Boolean })
 defineEmits(['open'])
 const theme = (o) =>
-  ({ WhatsApp: 'green', Instagram: 'orange', Fornecedor: 'blue', Newsletter: 'purple', 'E-mail': 'gray', Manual: 'gray' })[o] || 'gray'
+  ({ WhatsApp: 'green', Instagram: 'orange', Fornecedor: 'blue', Newsletter: 'violet', 'E-mail': 'gray', Manual: 'gray' })[o] || 'gray'
 </script>

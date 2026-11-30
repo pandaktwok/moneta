@@ -25,6 +25,7 @@
       <div v-show="!fechado.tags">
       <div v-if="!data?.tags?.length" class="text-sm text-ink-gray-4">
         {{ __('No finance tags yet') }}
+        <MonetaMarca class="mx-auto my-4 h-28" />
       </div>
       <div v-else class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         <div
@@ -72,6 +73,7 @@
       <div v-show="!fechado.cron">
       <div v-if="!data?.lines?.length" class="text-sm text-ink-gray-4">
         {{ __('No payment lines yet') }}
+        <MonetaMarca class="mx-auto my-4 h-28" />
       </div>
       <!-- Três blocos alinhados por linhas de altura fixa: fornecedor (fixo) | parcelas (rola) | totais (fixo).
            O cabeçalho fica fora da rolagem vertical; o do meio acompanha a rolagem horizontal. -->
@@ -257,56 +259,16 @@
       </div>
     </section>
 
-    <!-- Arquivos dos pagamentos: Financeiro > Parcela N - MM-AAAA -->
-    <section v-if="files?.folders?.length">
-      <div class="mb-2 flex items-center justify-between">
-        <h3 class="text-lg-semibold text-ink-gray-9">{{ __('Finance') }} · {{ __('Payment files') }}</h3>
-        <a :href="zipUrl()" class="text-sm text-ink-gray-7 underline">{{ __('Download all (ZIP)') }}</a>
-      </div>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        <div v-for="f in files.folders" :key="f.line + f.number" class="rounded-lg border p-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 text-base-medium text-ink-gray-9">
-              <LucideFolder class="h-4 w-4" /> {{ f.label }}
-            </div>
-            <div class="flex items-center gap-3">
-              <button
-                v-if="f.files.some((x) => badges[x.name]?.status === 'Copied')"
-                type="button"
-                class="flex items-center gap-1 text-xs text-ink-gray-7 hover:underline disabled:opacity-50"
-                :title="__('Open this folder in Google Drive')"
-                :disabled="abrindoParcela === f.line + f.number"
-                @click="abrirParcela(f)"
-              >
-                <GoogleLogo class="h-3.5 w-3.5" />
-                Drive
-              </button>
-              <a :href="zipUrl(f)" class="text-xs text-ink-gray-6 underline">ZIP</a>
-            </div>
-          </div>
-          <div class="mt-1 text-xs text-ink-gray-5">{{ f.supplier }}</div>
-          <a
-            v-for="x in f.files"
-            :key="x.name"
-            :href="`/api/method/crm.panda.files.download?file=${encodeURIComponent(x.name)}`"
-            class="mt-1 flex items-center gap-1.5 truncate text-sm text-ink-gray-8 hover:underline"
-          >
-            <LucideFileText class="h-4 w-4 shrink-0" />
-            <span class="truncate">{{ x.file_name }}</span>
-            <span v-if="x.undone" class="shrink-0 text-xs text-ink-red-4">({{ __('undone') }})</span>
-          </a>
-          <div v-for="x in f.files.filter((y) => badges[y.name])" :key="'b' + x.name" class="mt-0.5 flex items-center gap-1.5 text-xs">
-            <Badge
-              :label="{ Copied: __('Copied'), Pending: __('Pending'), Failed: __('Failed') }[badges[x.name].status]"
-              :theme="{ Copied: 'green', Pending: 'orange', Failed: 'red' }[badges[x.name].status]"
-              variant="subtle"
-            />
-            <span class="truncate text-ink-gray-5">Drive · {{ x.file_name }}</span>
-            <Button v-if="badges[x.name].status === 'Failed' && badges[x.name].error" size="sm" variant="ghost" :label="__('Try again')" :title="badges[x.name].error" @click="retryCopy(badges[x.name].copy)" />
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Arquivos dos pagamentos: gerenciador por mês > parcela > PDFs -->
+    <PaymentFileManager
+      v-if="files?.folders?.length"
+      :deal="deal"
+      :files="files"
+      :badges="badges"
+      :openingDrive="abrindoParcela"
+      @open-drive="abrirParcela"
+      @retry="retryCopy"
+    />
   </div>
 
   <!-- Diálogo: etiqueta -->
@@ -564,6 +526,8 @@
 </template>
 
 <script setup>
+import MonetaMarca from '@/components/MonetaMarca.vue'
+import PaymentFileManager from '@/components/Activities/PaymentFileManager.vue'
 import GoogleLogo from '@/components/Icons/GoogleLogo.vue'
 import MoneyInput from '@/components/Controls/MoneyInput.vue'
 import { call, toast, DatePicker, Avatar } from 'frappe-ui'

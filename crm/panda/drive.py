@@ -292,7 +292,7 @@ def _copiar(doc, tok) -> tuple[str, str]:
 	due = frappe.db.get_value("CRM Payment Installment", {"parent": line, "number": int(n)}, "due_date")
 	pasta_parcela = f"Parcela {n} - {due.strftime('%m-%Y')}" if due else f"Parcela {n}"
 	nome_proj = frappe.db.get_value("CRM Deal", doc.deal, "project_name") or doc.deal
-	raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Panda Project"
+	raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Moneta"
 
 	pai = "root"
 	for nome in (raiz, _limpo(nome_proj), "Financeiro", pasta_parcela):
@@ -337,7 +337,7 @@ def pasta_projeto(deal: str):
 	try:
 		tok = _access_token()
 		nome_proj = frappe.db.get_value("CRM Deal", deal, "project_name") or deal
-		raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Panda Project"
+		raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Moneta"
 		pai = "root"
 		for nome in (raiz, _limpo(nome_proj)):
 			pai = _pasta(tok, _limpo(nome), pai)
@@ -374,7 +374,7 @@ def pasta_parcela(deal: str, line: str, number):
 	due = frappe.db.get_value("CRM Payment Installment", {"parent": line, "number": n}, "due_date")
 	pasta_parcela_nome = f"Parcela {n} - {due.strftime('%m-%Y')}" if due else f"Parcela {n}"
 	nome_proj = frappe.db.get_value("CRM Deal", deal, "project_name") or deal
-	raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Panda Project"
+	raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Moneta"
 	pai = "root"
 	try:
 		tok = _access_token()

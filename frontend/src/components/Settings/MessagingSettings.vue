@@ -118,6 +118,7 @@
 
 <script setup>
 import { Button, FormControl, call, toast } from 'frappe-ui'
+import { irParaFora } from '@/composables/janela'
 import { onMounted, reactive, ref } from 'vue'
 
 const cfg = ref(null)
@@ -235,7 +236,7 @@ const showVerify = async () => copy(await call('crm.panda.chat.ig_verify_token')
 const connectIg = () =>
   run(async () => {
     await call('crm.panda.chat.ig_save', { app_id: ig.app_id, app_secret: ig.app_secret })
-    window.location.href = await call('crm.panda.chat.ig_auth_url')
+    await irParaFora(() => call('crm.panda.chat.ig_auth_url'))
   })
 const disconnectIg = () =>
   run(async () => {

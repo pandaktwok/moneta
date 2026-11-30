@@ -4,11 +4,16 @@ Modelo A: o Frappe baixa os e-mails (Email Account) e guarda como Communication;
 lemos, respondemos escolhendo a conta, e ligamos a contato / projeto / tarefa.
 Nenhum lead e criado sozinho (ver setup._desligar_lead_automatico).
 """
+import mimetypes
 import re
+from urllib.parse import quote
 
 import frappe
 from frappe import _
 from frappe.utils import cint, strip_html
+from werkzeug.wrappers import Response
+
+from crm.panda.janus import liberado_pelo_janus
 
 COMM = "Communication"
 
@@ -18,10 +23,11 @@ def _admin() -> bool:
 
 
 def _contas():
-	"""Contas visiveis: administradores veem todas; os demais, as ligadas ao proprio usuario."""
+	"""Contas visiveis. Administradores e quem o Janus deixa entrar (administracao e Financeiro) veem
+	todas; sem o Janus, cada pessoa ve as ligadas ao proprio usuario."""
 	filtros = {"enable_incoming": 1}
 	contas = frappe.get_all("Email Account", filtros, ["name", "email_id", "email_account_name", "service"])
-	if _admin():
+	if _admin() or liberado_pelo_janus():
 		return contas
 	minhas = set(frappe.get_all("User Email", {"parent": frappe.session.user}, pluck="email_account"))
 	return [c for c in contas if c.name in minhas]
@@ -35,18 +41,43 @@ def _nomes(contas):
 def get_accounts():
 	contas = _contas()
 	for c in contas:
-		c["unread"] = frappe.db.count(
-			COMM,
-			{"email_account": c.name, "sent_or_received": "Received", "seen": 0, "communication_medium": "Email"},
-		)
+		c["unread"] = frappe.db.count(COMM, {**_filtros_pasta("Received", [c.name]), "seen": 0})
+	nomes = _nomes(contas)
 	return {
 		"accounts": contas,
 		"total_unread": sum(c["unread"] for c in contas),
+		"counts": {
+			"Starred": frappe.db.count(COMM, _filtros_pasta("Starred", nomes)),
+			"Spam": frappe.db.count(COMM, {**_filtros_pasta("Spam", nomes), "seen": 0}),
+		},
 		"can_send": [
 			c for c in frappe.get_all("Email Account", {"enable_outgoing": 1}, ["name", "email_id", "email_account_name"])
 			if _admin() or c.name in {x.name for x in contas}
 		],
 	}
+
+
+PASTAS = ("Received", "Starred", "Sent", "Archived", "Spam", "Trash")
+FORA = ["Spam", "Trash"]
+
+
+def _filtros_pasta(folder: str, nomes: list) -> dict:
+	"""Filtros de cada pasta da tela. Spam/Lixeira usam o email_status do Frappe;
+	estrela e arquivo sao campos proprios (panda_starred / panda_archived)."""
+	f = {"communication_medium": "Email", "email_account": ["in", nomes]}
+	if folder == "Sent":
+		f.update({"sent_or_received": "Sent", "email_status": ["not in", FORA]})
+	elif folder == "Starred":
+		f.update({"panda_starred": 1, "email_status": ["not in", FORA]})
+	elif folder == "Archived":
+		f.update({"panda_archived": 1, "email_status": ["not in", FORA]})
+	elif folder == "Spam":
+		f.update({"email_status": "Spam"})
+	elif folder == "Trash":
+		f.update({"email_status": "Trash"})
+	else:
+		f.update({"sent_or_received": "Received", "email_status": ["not in", FORA], "panda_archived": 0})
+	return f
 
 
 def _previa(html: str) -> str:
@@ -61,11 +92,9 @@ def get_messages(account: str | None = None, folder: str = "Received", search: s
 		if account not in nomes:
 			frappe.throw(_("Sem permissão nesta conta"), frappe.PermissionError)
 		nomes = [account]
-	filtros = {
-		"communication_medium": "Email",
-		"email_account": ["in", nomes],
-		"sent_or_received": "Sent" if folder == "Sent" else "Received",
-	}
+	if folder not in PASTAS:
+		folder = "Received"
+	filtros = _filtros_pasta(folder, nomes)
 	or_filtros = None
 	if search:
 		like = f"%{search.strip()}%"
@@ -73,7 +102,7 @@ def get_messages(account: str | None = None, folder: str = "Received", search: s
 	rows = frappe.get_all(
 		COMM,
 		filtros,
-		["name", "subject", "content", "sender", "sender_full_name", "recipients", "communication_date", "seen", "email_account", "reference_doctype", "reference_name"],
+		["name", "subject", "content", "sender", "sender_full_name", "recipients", "communication_date", "seen", "email_account", "reference_doctype", "reference_name", "sent_or_received", "panda_starred"],
 		or_filters=or_filtros,
 		order_by="communication_date desc",
 		start=cint(start),
@@ -96,7 +125,9 @@ def get_messages(account: str | None = None, folder: str = "Received", search: s
 				"sender": r.sender,
 				"to": r.recipients,
 				"date": str(r.communication_date),
-				"seen": bool(r.seen) or folder == "Sent",
+				"seen": bool(r.seen) or r.sent_or_received == "Sent",
+				"sent": r.sent_or_received == "Sent",
+				"starred": bool(r.panda_starred),
 				"account": r.email_account,
 				"account_name": contas_nome.get(r.email_account, r.email_account),
 				"has_attachment": r.name in anexos,
@@ -125,6 +156,9 @@ def get_message(name: str):
 		{"attached_to_doctype": COMM, "attached_to_name": name},
 		["name", "file_name", "file_url", "is_private"],
 	)
+	for a in anexos:
+		if a.is_private:
+			a.file_url = f"/api/method/crm.panda.inbox.anexo?name={quote(a.name)}"
 	contatos = [l.link_name for l in c.get("timeline_links", []) if l.link_doctype == "Contact"]
 	return {
 		"name": c.name,
@@ -137,6 +171,9 @@ def get_message(name: str):
 		"date": str(c.communication_date),
 		"account": c.email_account,
 		"sent_or_received": c.sent_or_received,
+		"starred": bool(c.get("panda_starred")),
+		"archived": bool(c.get("panda_archived")),
+		"status": c.email_status or "Open",
 		"attachments": anexos,
 		"deal": c.reference_name if c.reference_doctype == "CRM Deal" else None,
 		"deal_name": frappe.db.get_value("CRM Deal", c.reference_name, "project_name")
@@ -146,11 +183,52 @@ def get_message(name: str):
 	}
 
 
+@frappe.whitelist()
+def anexo(name: str):
+	"""Entrega um anexo a quem pode ler a mensagem. Sozinho, o Frappe so o entrega ao dono e a quem
+	administra. Vai sempre como arquivo para baixar, nunca aberto como pagina."""
+	mensagem = frappe.db.get_value("File", {"name": name, "attached_to_doctype": COMM}, "attached_to_name")
+	if not mensagem:
+		frappe.throw(_("Sem permissão neste anexo"), frappe.PermissionError)
+	_comm(mensagem)
+	arquivo = frappe.get_doc("File", name)
+	resposta = Response(arquivo.get_content(), mimetype=mimetypes.guess_type(arquivo.file_name)[0] or "application/octet-stream")
+	resposta.headers["Content-Disposition"] = f"attachment; filename*=UTF-8''{quote(arquivo.file_name)}"
+	resposta.headers["X-Content-Type-Options"] = "nosniff"
+	return resposta
+
+
 @frappe.whitelist(methods=["POST"])
 def mark_unread(name: str):
 	_comm(name)
 	frappe.db.set_value(COMM, name, "seen", 0, update_modified=False)
 	return True
+
+
+ACOES = {
+	"star": {"panda_starred": 1},
+	"unstar": {"panda_starred": 0},
+	"archive": {"panda_archived": 1},
+	"inbox": {"panda_archived": 0, "email_status": "Open"},
+	"spam": {"email_status": "Spam"},
+	"trash": {"email_status": "Trash"},
+	"read": {"seen": 1},
+	"unread": {"seen": 0},
+}
+
+
+@frappe.whitelist(methods=["POST"])
+def set_flags(names, action: str):
+	"""Estrela, arquiva, manda para spam/lixeira, devolve a caixa de entrada ou marca lida/nao lida.
+	Aceita uma ou varias mensagens. Nada e apagado de verdade: a lixeira so muda o status."""
+	if action not in ACOES:
+		frappe.throw(_("Ação inválida"))
+	if isinstance(names, str):
+		names = frappe.parse_json(names) if names.strip().startswith("[") else [names]
+	for n in names:
+		_comm(n)
+		frappe.db.set_value(COMM, n, ACOES[action], update_modified=False)
+	return len(names)
 
 
 @frappe.whitelist(methods=["POST"])

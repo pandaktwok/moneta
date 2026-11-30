@@ -45,3 +45,7 @@ As funcionalidades acima estão implementadas, mas as integrações que dependem
 - Base: [Frappe CRM](https://github.com/frappe/crm) © Frappe Technologies Pvt. Ltd., sob [GNU AGPL-3.0](LICENSE). Todo o crédito do núcleo vai para a equipe e a comunidade do Frappe.
 - Como este é um derivado, o PandaProject também é distribuído sob **AGPL-3.0**: quem oferecer o programa pela rede deve disponibilizar o código-fonte, incluindo as modificações.
 - Mantido por [@pandaktwok](https://github.com/pandaktwok).
+
+### Visual e telas de e-mail/calendário
+
+O visual do programa (cores claras, botões grandes) e o desenho das telas de **E-mail** e **Calendário** são inspirados no [Mailflare](https://github.com/hieunc229/mailflare) (AGPL-3.0), reescritos em Vue sobre o backend do Frappe. As contas continuam sendo as do Frappe (IMAP/SMTP, Gmail, Outlook/Hotmail, Hostinger), com várias caixas de entrada ao mesmo tempo.

@@ -14,10 +14,12 @@
           {{ computedDescription }}
         </span>
       </div>
+      <MonetaMarca class="mt-5 h-44" />
     </div>
   </div>
 </template>
 <script setup>
+import MonetaMarca from '@/components/MonetaMarca.vue'
 import Icon from '@/components/Icon.vue'
 import { computed } from 'vue'
 

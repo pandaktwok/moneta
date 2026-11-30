@@ -141,7 +141,7 @@
        through its own close button so a stray click can't drop unsaved steps. -->
   <Dialog v-model:open="showBuilder" size="6xl" bare :dismissible="false">
     <template #default>
-      <div class="h-[calc(100vh_-_6rem)]">
+      <div class="h-[calc(100vh_/_var(--panda-zoom,1)_-_6rem)]">
         <WorkflowAutomationBuilder
           v-if="showBuilder"
           :automation-name="selectedAutomation"

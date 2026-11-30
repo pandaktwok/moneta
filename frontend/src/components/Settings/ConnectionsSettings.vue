@@ -66,7 +66,7 @@
     <section class="rounded-lg border p-4 text-ink-gray-8">
       <h3 class="text-lg-semibold text-ink-gray-9">Google Drive</h3>
       <p class="mb-3 text-sm text-ink-gray-6">
-        {{ __('Payment PDFs are mirrored to Drive: Panda Project / Project / Financeiro / Parcela N - MM-YYYY. Only files created by the program are visible to it.') }}
+        {{ __('Payment PDFs are mirrored to Drive: {0} / Project / Financeiro / Parcela N - MM-YYYY. Only files created by the program are visible to it.', [services.drive_root_folder]) }}
       </p>
       <div class="flex flex-col gap-3">
         <div class="text-sm text-ink-gray-8">
@@ -115,6 +115,7 @@
 import { call, toast, FormControl, Button } from 'frappe-ui'
 import { activeSettingsPage } from '@/composables/settings'
 import MessagingSettings from '@/components/Settings/MessagingSettings.vue'
+import { irParaFora } from '@/composables/janela'
 import { onMounted, reactive, ref } from 'vue'
 
 const cfg = ref(null)
@@ -122,7 +123,7 @@ const busy = ref(false)
 const siteOrigin = ref('')
 const newToken = ref('')
 const google = reactive({ client_id: '', client_secret: '' })
-const services = reactive({ calendar_enabled: false, drive_enabled: false, drive_root_folder: 'Panda Project' })
+const services = reactive({ calendar_enabled: false, drive_enabled: false, drive_root_folder: 'Moneta' })
 
 const drive = ref(null)
 const msg = (e) => e?.messages?.[0] || e?.message || String(e)
@@ -168,7 +169,7 @@ const saveServices = () =>
   )
 const connectDrive = async () => {
   try {
-    window.location.href = await call('crm.panda.drive.get_auth_url')
+    await irParaFora(() => call('crm.panda.drive.get_auth_url'))
   } catch (e) {
     toast.error(msg(e))
   }

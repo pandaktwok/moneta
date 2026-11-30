@@ -39,7 +39,7 @@ class CRMInvitation(Document):
 		if frappe.local.dev_server:
 			print(f"Invite link for {self.email}: {invite_link}")  # nosemgrep
 
-		title = "Panda Project"
+		title = "Moneta"
 		template = "crm_invitation"
 
 		# Panda Project: o convite nao pode falhar se o e-mail de saida nao

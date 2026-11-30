@@ -5,6 +5,8 @@ para nao sobrescrever mudancas feitas depois pelo cliente.
 """
 import frappe
 
+from crm.panda import idioma
+
 FLAG = "panda_defaults_applied"
 FLAG_V2 = "panda_defaults_v2"
 FLAG_V3 = "panda_defaults_v3"
@@ -16,6 +18,8 @@ FLAG_V8 = "panda_defaults_v8"
 FLAG_V9 = "panda_defaults_v9"
 FLAG_V10 = "panda_defaults_v10"
 FLAG_V11 = "panda_defaults_v11"
+FLAG_V12 = "panda_defaults_v12"
+FLAG_V13 = "panda_defaults_v13"
 
 
 def apply_defaults():
@@ -30,8 +34,12 @@ def apply_defaults():
 	_apply_v9()
 	_apply_v10()
 	_apply_v11()
+	_apply_v12()
+	_apply_v13()
 	_criar_campo_arquivos()
+	_criar_campos_email()
 	_desligar_lead_automatico()
+	idioma.aplicar_a_todos()
 
 
 def _apply_v7():
@@ -113,6 +121,76 @@ def _apply_v11():
 	except Exception:
 		pass
 	frappe.db.set_default(FLAG_V11, "1")
+	frappe.db.commit()
+	frappe.clear_cache()
+
+
+def _apply_v13():
+	"""Edital / termo de colaboracao e tag no cadastro e no painel lateral do projeto; tags iniciais."""
+	if frappe.db.get_default(FLAG_V13):
+		return
+	import json
+
+	from crm.panda import dados
+
+	dados.garantir_tags(dados.TAGS_INICIAIS)
+	for nome in ("CRM Deal-Quick Entry", "CRM Deal-Side Panel"):
+		if not frappe.db.exists("CRM Fields Layout", nome):
+			continue
+		layout = json.loads(frappe.db.get_value("CRM Fields Layout", nome, "layout") or "[]")
+		if "funding_tag" in json.dumps(layout):
+			continue
+		if nome.endswith("Quick Entry"):
+			secao = {"name": "edital_section", "columns": [
+				{"name": "column_p7", "fields": ["edital"]},
+				{"name": "column_p8", "fields": ["funding_tag"]},
+			]}
+			layout.insert(1, secao)
+		else:
+			for sec in layout:
+				for col in sec.get("columns", []):
+					campos = col.get("fields", [])
+					if "project_name" in campos:
+						i = campos.index("project_name") + 1
+						campos[i:i] = ["edital", "funding_tag"]
+		frappe.db.set_value("CRM Fields Layout", nome, "layout", json.dumps(layout))
+	frappe.db.set_default(FLAG_V13, "1")
+	frappe.db.commit()
+	frappe.clear_cache()
+
+
+def _apply_v12():
+	"""Marca Moneta (o programa se chamava Panda Project): nome, logos e favicon."""
+	if frappe.db.get_default(FLAG_V12):
+		return
+	base = "/assets/crm/images/moneta"
+	for doctype, campo, valor in (
+		("Website Settings", "app_name", "Moneta"),
+		("Website Settings", "app_logo", f"{base}/logo-claro.svg"),
+		("Website Settings", "splash_image", f"{base}/icone-256.png"),
+		("Website Settings", "favicon", f"{base}/favicon.ico"),
+		("Navbar Settings", "app_logo", f"{base}/icone-256.png"),
+		("System Settings", "app_name", "Moneta"),
+	):
+		if frappe.get_meta(doctype).has_field(campo):
+			frappe.db.set_single_value(doctype, campo, valor)
+	# nome personalizado na tela continua; os nomes antigos viram Moneta
+	antigos = ("", "Panda Project", "PandaProject", "Frappe CRM", "CRM")
+	if (frappe.db.get_single_value("FCRM Settings", "brand_name") or "") in antigos:
+		frappe.db.set_single_value("FCRM Settings", "brand_name", "Moneta")
+	# Drive: quem ja usa a pasta antiga continua nela, para nao separar os arquivos.
+	integracoes = "Panda Integrations"
+	raiz = frappe.db.get_single_value(integracoes, "drive_root_folder") or ""
+	usa_drive = (
+		frappe.db.get_single_value(integracoes, "drive_refresh_token")
+		or frappe.db.get_single_value(integracoes, "drive_account")
+		or frappe.db.count("CRM Drive Copy", {"status": "Copied"})
+	)
+	if usa_drive and not raiz:
+		frappe.db.set_single_value(integracoes, "drive_root_folder", "Panda Project")
+	elif not usa_drive and raiz in ("", "Panda Project"):
+		frappe.db.set_single_value(integracoes, "drive_root_folder", "Moneta")
+	frappe.db.set_default(FLAG_V12, "1")
 	frappe.db.commit()
 	frappe.clear_cache()
 
@@ -322,6 +400,17 @@ def _criar_campo_arquivos():
 			)
 	for fn, tipo, rotulo, extra in (
 		("panda_documento", "Data", "CPF/CNPJ", {}),
+		("panda_endereco", "Small Text", "Endereço", {}),
+		("panda_pix", "Data", "Chave PIX", {}),
+		("panda_pix_tipo", "Select", "Tipo da chave PIX", {"options": "\nDocumento\nTelefone\nE-mail\nOutra"}),
+		("panda_fantasia", "Data", "Nome fantasia", {}),
+		("panda_genero", "Select", "Gênero", {"options": "\nEmpresa\nMasculino\nFeminino"}),
+		("panda_instagram", "Data", "Instagram", {}),
+		("panda_facebook", "Data", "Facebook", {}),
+		("panda_x", "Data", "X", {}),
+		("panda_youtube", "Data", "YouTube", {}),
+		("panda_spotify", "Data", "Spotify", {}),
+		("panda_rede_outra", "Data", "Outra rede social", {}),
 		("panda_grupos", "Small Text", "Grupos do WhatsApp", {"read_only": 1}),
 		("panda_foto_em", "Datetime", "Foto atualizada em", {"hidden": 1, "read_only": 1}),
 	):
@@ -341,6 +430,18 @@ def _criar_campo_arquivos():
 				"search_index": 1,
 			},
 		)
+
+
+def _criar_campos_email():
+	"""Estrela e arquivo da caixa de entrada (Communication). Spam/Lixeira usam o email_status do Frappe."""
+	from frappe.custom.doctype.custom_field.custom_field import create_custom_field
+
+	for fn, rotulo in (("panda_starred", "Com estrela"), ("panda_archived", "Arquivado")):
+		if not frappe.db.exists("Custom Field", {"dt": "Communication", "fieldname": fn}):
+			create_custom_field(
+				"Communication",
+				{"fieldname": fn, "fieldtype": "Check", "label": rotulo, "insert_after": "seen", "default": "0", "hidden": 1},
+			)
 
 
 def _desligar_lead_automatico():

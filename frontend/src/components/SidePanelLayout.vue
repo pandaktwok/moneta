@@ -155,7 +155,7 @@
                           doctype="User"
                           :filters="field.filters"
                           :placeholder="
-                            __('Select') + ' ' + field.label + '...'
+                            __('Select {0}...', [__(field.label)])
                           "
                           :hideMe="true"
                           @change="(v) => fieldChange(v, field)"

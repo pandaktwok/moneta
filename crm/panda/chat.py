@@ -124,7 +124,10 @@ def get_conversations(channel: str):
 		limit_page_length=200,
 	)
 	for r in rows:
-		r["contact_name"] = frappe.db.get_value("Contact", r.contact, "full_name") if r.contact else None
+		c = frappe.db.get_value("Contact", r.contact, ["full_name", "image", "panda_origem"], as_dict=True) if r.contact else None
+		r["contact_name"] = c.full_name if c else None
+		r["image"] = c.image if c else None
+		r["is_supplier"] = bool(c and "Fornecedor" in (c.panda_origem or ""))
 		r["deal_name"] = frappe.db.get_value("CRM Deal", r.deal, "project_name") if r.deal else None
 	return rows
 

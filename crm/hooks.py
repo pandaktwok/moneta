@@ -1,11 +1,11 @@
 app_name = "crm"
-app_title = "Panda Project"
+app_title = "Moneta"
 app_publisher = "Frappe Technologies Pvt. Ltd."
 app_description = "Kick-ass Open Source CRM"
 app_email = "shariq@frappe.io"
 app_license = "AGPLv3"
-app_icon_url = "/assets/crm/images/brand/icone-256.png"
-app_icon_title = "PandaProject"
+app_icon_url = "/assets/crm/images/moneta/icone-256.png"
+app_icon_title = "Moneta"
 app_icon_route = "/crm"
 
 # Apps
@@ -15,8 +15,8 @@ app_icon_route = "/crm"
 add_to_apps_screen = [
 	{
 		"name": "crm",
-		"logo": "/assets/crm/images/brand/icone-256.png",
-		"title": "PandaProject",
+		"logo": "/assets/crm/images/moneta/icone-256.png",
+		"title": "Moneta",
 		"route": "/crm",
 		"has_permission": "crm.api.check_app_permission",
 	}
@@ -317,7 +317,7 @@ doc_events = {
 	"User": {
 		"before_validate": ["crm.api.live_demo.validate_user"],
 		"validate_reset_password": ["crm.api.live_demo.validate_reset_password"],
-		"validate": ["crm.panda.acesso.proteger_ultimo_admin"],
+		"validate": ["crm.panda.acesso.proteger_ultimo_admin", "crm.panda.idioma.forcar_no_usuario"],
 		"on_trash": ["crm.panda.acesso.proteger_ultimo_admin_ao_apagar"],
 	},
 }
@@ -378,8 +378,15 @@ ignore_links_on_delete = ["Failed Lead Sync Log"]
 
 # Request Events
 # ----------------
-# before_request = ["crm.utils.before_request"]
-# after_request = ["crm.utils.after_request"]
+before_request = [
+	"crm.panda.idioma.forcar_na_requisicao",
+	"crm.panda.janus.recusar_encerrada",
+	"crm.panda.janus.mandar_ao_janus",
+]
+# Com o Janus ligado, ele e a unica forma de entrar.
+on_login = ["crm.panda.janus.so_pelo_janus"]
+# Diz ao navegador que so o Janus pode mostrar a Moneta dentro de uma janela.
+after_request = ["crm.panda.janus.permitir_janela"]
 
 # Job Events
 # ----------

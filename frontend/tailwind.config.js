@@ -29,7 +29,14 @@ export default {
     '!text-ink-gray-9',
   ],
   theme: {
-    extend: {},
+    extend: {
+      // O tema amplia a tela com `zoom` (--panda-zoom, em index.css); sem esta
+      // correção, tudo que mede "uma tela" ficaria maior que a janela.
+      height: { screen: 'calc(100vh / var(--panda-zoom, 1))' },
+      minHeight: { screen: 'calc(100vh / var(--panda-zoom, 1))' },
+      maxHeight: { screen: 'calc(100vh / var(--panda-zoom, 1))' },
+      width: { screen: 'calc(100vw / var(--panda-zoom, 1))' },
+    },
   },
   plugins: [],
 }

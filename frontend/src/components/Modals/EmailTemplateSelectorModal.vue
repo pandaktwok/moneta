@@ -54,7 +54,6 @@
           <div class="text-lg text-ink-gray-4">
             {{ __('No Templates Found') }}
           </div>
-          <Button :label="__('Create New')" class="mt-4" @click="create" />
         </div>
       </div>
     </template>
@@ -62,7 +61,6 @@
 </template>
 
 <script setup>
-import { showSettings, activeSettingsPage } from '@/composables/settings'
 import { useBroadcast } from '@/composables/useBroadcast'
 import { createListResource } from 'frappe-ui'
 import { sanitizeHTML } from '@/utils'
@@ -100,16 +98,6 @@ const templates = createListResource({
   orderBy: 'modified desc',
   pageLength: 99999,
 })
-
-function create() {
-  show.value = false
-  showSettings.value = true
-  activeSettingsPage.value = 'Templates'
-  send('email_template_page', {
-    page: 'new-template',
-    reference_doctype: props.doctype,
-  })
-}
 
 on('refresh-email-templates', () => templates.reload())
 

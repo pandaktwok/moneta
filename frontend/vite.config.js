@@ -4,11 +4,26 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import path from 'path'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// A frappe-ui traz "of" e "Load More" escritos direto no rodapé das listas, sem tradução.
+function rodapeDasListasEmPortugues() {
+  return {
+    name: 'rodape-das-listas-em-portugues',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.split('?')[0].endsWith('ListView/ListFooter.vue')) return
+      return code
+        .replace('<div>of</div>', '<div>de</div>')
+        .replace('label="Load More"', 'label="Carregar mais"')
+    },
+  }
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(async ({ mode }) => {
   const isDev = mode === 'development'
   const config = {
     plugins: [
+      rodapeDasListasEmPortugues(),
       vue(),
       vueJsx(),
       VitePWA({
@@ -21,13 +36,13 @@ export default defineConfig(async ({ mode }) => {
         },
         manifest: {
           display: 'standalone',
-          name: 'PandaProject',
-          short_name: 'PandaProject',
+          name: 'Moneta',
+          short_name: 'Moneta',
           start_url: '/crm',
           description:
-            'Gestão de projetos com cronograma de pagamentos',
-          theme_color: '#1C1C1C',
-          background_color: '#1C1C1C',
+            'Seu dinheiro, com clareza.',
+          theme_color: '#040509',
+          background_color: '#040509',
           icons: [
             {
               src: '/assets/crm/manifest/manifest-icon-192.maskable.png',
