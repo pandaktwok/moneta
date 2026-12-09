@@ -262,3 +262,90 @@ def mandar_ao_janus():
 		if endereco.startswith(("http://", "https://")):
 			abort(redirect(endereco))
 	abort(Response("Entre pela tela inicial para abrir a Moneta.", 401, content_type="text/plain; charset=utf-8"))
+
+
+# ---------------------------------------------------------------- Google Drive e backup, comandados pelo Janus
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def configurar_drive(token: str = ""):
+	"""Recebe do Janus a conta Google da instituicao: o mesmo Drive serve para todos os programas.
+
+	O passe traz o cliente OAuth, a autorizacao (refresh token), o e-mail da conta e a pasta onde a
+	Moneta deve criar a sua pasta ("Moneta"). Os segredos ficam criptografados nos documentos de
+	configuracao, como quando a conexao e feita pela tela da Moneta.
+	"""
+	claims = _conferir(token, "pandaproject-drive")
+	cid = str(claims.get("client_id") or "").strip()
+	secret = str(claims.get("client_secret") or "").strip()
+	refresh = str(claims.get("refresh_token") or "").strip()
+	pai = str(claims.get("pai") or "").strip()
+	if not (cid and secret and refresh and re.fullmatch(r"[A-Za-z0-9_-]{10,}", pai or "x" * 10)):
+		frappe.throw(_("Dados do Drive incompletos."), frappe.ValidationError)
+
+	google = frappe.get_single("Google Settings")
+	google.enable = 1
+	google.client_id = cid
+	google.client_secret = secret
+	google.save(ignore_permissions=True)
+
+	cfg = frappe.get_single("Panda Integrations")
+	cfg.drive_refresh_token = refresh
+	cfg.drive_enabled = 1
+	cfg.drive_account = str(claims.get("email") or "")[:140]
+	cfg.drive_root_folder = str(claims.get("raiz") or "Moneta")[:140]
+	cfg.save(ignore_permissions=True)
+	frappe.db.set_global("panda_drive_pai", pai)
+	frappe.db.commit()
+	return {"ok": True}
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def backup_drive(token: str = ""):
+	"""Faz um backup completo da Moneta (banco e arquivos) e envia para a pasta do Drive indicada pelo Janus.
+
+	Roda na hora (nao depende do agendador). Devolve os nomes dos arquivos enviados.
+	A restauracao e feita no servidor com `bench restore` (ver deploy/restaurar-moneta.sh no Janus).
+	"""
+	import os
+
+	import requests
+	from frappe.utils.backups import new_backup
+
+	from crm.panda import drive
+
+	claims = _conferir(token, "pandaproject-backup")
+	pasta = str(claims.get("pasta") or "")
+	if not re.fullmatch(r"[A-Za-z0-9_-]{10,}", pasta):
+		frappe.throw(_("Pasta do Drive inválida."), frappe.ValidationError)
+
+	frappe.set_user("Administrator")
+	feito = new_backup(ignore_files=False, force=True)
+	arquivos = [
+		feito.backup_path_db,
+		getattr(feito, "backup_path_conf", None),
+		getattr(feito, "backup_path_files", None),
+		getattr(feito, "backup_path_private_files", None),
+	]
+	tok = drive._access_token()
+	enviados = []
+	for caminho in [a for a in arquivos if a]:
+		local = frappe.get_site_path(caminho) if not os.path.isabs(caminho) else caminho
+		if not os.path.exists(local):
+			local = os.path.join(frappe.utils.get_bench_path(), "sites", caminho.lstrip("./"))
+		if not os.path.exists(local):
+			continue
+		nome = os.path.basename(local)
+		with open(local, "rb") as f:
+			r = requests.post(
+				f"{drive.UPLOAD}?uploadType=multipart&fields=id",
+				headers={"Authorization": f"Bearer {tok}"},
+				files={
+					"metadata": ("metadata", frappe.as_json({"name": nome, "parents": [pasta]}), "application/json"),
+					"file": (nome, f, "application/octet-stream"),
+				},
+				timeout=600,
+			)
+		r.raise_for_status()
+		enviados.append(nome)
+	return {"ok": True, "arquivos": enviados}
