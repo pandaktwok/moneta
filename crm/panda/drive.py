@@ -279,6 +279,11 @@ def _pasta(tok, nome: str, pai: str) -> str:
 	return r.json()["id"]
 
 
+def _pai_raiz() -> str:
+	"""Pasta onde fica a pasta raiz da Moneta. O Janus define (raiz do Drive da instituição); sem ele, o Meu Drive."""
+	return frappe.db.get_global("panda_drive_pai") or "root"
+
+
 def _limpo(s: str) -> str:
 	return " ".join((s or "").replace("/", "-").replace("\\", "-").split()) or "Sem nome"
 
@@ -294,7 +299,7 @@ def _copiar(doc, tok) -> tuple[str, str]:
 	nome_proj = frappe.db.get_value("CRM Deal", doc.deal, "project_name") or doc.deal
 	raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Moneta"
 
-	pai = "root"
+	pai = _pai_raiz()
 	for nome in (raiz, _limpo(nome_proj), "Financeiro", pasta_parcela):
 		pai = _pasta(tok, _limpo(nome), pai)
 	caminho = f"{raiz}/{_limpo(nome_proj)}/Financeiro/{pasta_parcela}/{f.file_name}"
@@ -338,7 +343,7 @@ def pasta_projeto(deal: str):
 		tok = _access_token()
 		nome_proj = frappe.db.get_value("CRM Deal", deal, "project_name") or deal
 		raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Moneta"
-		pai = "root"
+		pai = _pai_raiz()
 		for nome in (raiz, _limpo(nome_proj)):
 			pai = _pasta(tok, _limpo(nome), pai)
 	except Exception as e:
@@ -375,7 +380,7 @@ def pasta_parcela(deal: str, line: str, number):
 	pasta_parcela_nome = f"Parcela {n} - {due.strftime('%m-%Y')}" if due else f"Parcela {n}"
 	nome_proj = frappe.db.get_value("CRM Deal", deal, "project_name") or deal
 	raiz = frappe.db.get_single_value(DOC, "drive_root_folder") or "Moneta"
-	pai = "root"
+	pai = _pai_raiz()
 	try:
 		tok = _access_token()
 		for nome in (raiz, _limpo(nome_proj), "Financeiro", pasta_parcela_nome):
